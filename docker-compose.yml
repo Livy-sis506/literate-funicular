@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:18-bookworm
+    container_name: cafe-fausse-db
+    environment:
+      POSTGRES_DB: cafe_fausse
+      POSTGRES_USER: cafe_admin
+      POSTGRES_PASSWORD: cafe_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      # - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cafe_admin -d cafe_fausse"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: cafe-fausse-backend
+    env_file: .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app:cached
+      - venv:/app/.venv
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  venv:

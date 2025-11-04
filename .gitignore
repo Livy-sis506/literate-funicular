@@ -1,0 +1,20 @@
+# Pyyhon
+.uv/
+.venv/
+*.pyc
+__pycache__/
+.pytest_cache/
+
+# Coverage
+instance/
+.coverage
+htmlcov/
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# Environments
+.env
+.env.*
