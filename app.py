@@ -1,7 +1,9 @@
-from flask import Flask
+from flask import Flask, render_template
+from flask_vite import Vite
 
 app = Flask(__name__)
+vite = Vite(app)
 
 @app.route("/")
 def hello_world():
-    return "<h1>Hello, World!</h1>"
+    return render_template("index.html")

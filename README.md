@@ -18,7 +18,7 @@ Full Stack System for Cafe Fausse using Flask and React
 
 3. Start the development server:
    ```bash
-   docker compose up backend
+   docker compose up webserver
    ```
 
-4. The server will be accessible at http://localhost:3000
+4. The server will be accessible at http://localhost:8080

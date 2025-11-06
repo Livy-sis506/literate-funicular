@@ -1,9 +1,10 @@
-# Pyyhon
+# Pyyhon (Backend)
 .uv/
 .venv/
 *.pyc
 __pycache__/
 .pytest_cache/
+*.egg-info/
 
 # Coverage
 instance/
@@ -13,8 +14,16 @@ htmlcov/
 # Distribution
 dist/
 build/
-*.egg-info/
 
 # Environments
 .env
 .env.*
+
+# IDEs
+.claude/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
