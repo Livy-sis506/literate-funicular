@@ -47,7 +47,7 @@ services:
       postgres:
         condition: service_healthy
 
-  fix-format:
+  format:
     <<: *dev-base
     command: uv run black .
 
