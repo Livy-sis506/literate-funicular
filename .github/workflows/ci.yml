@@ -26,4 +26,4 @@ jobs:
         run: uv sync --dev
 
       - name: Format code with black
-        run: uv run black --check .
+        run: uv run black --check backend/

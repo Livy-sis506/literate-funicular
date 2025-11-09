@@ -36,7 +36,7 @@ services:
       - .:/app:cached
       - venv:/app/.venv
       - vite_node_modules:/app/vite/node_modules
-      - __pycache__:/app/__pycache__
+      - __pycache__:/app/backend/__pycache__
 
   webserver:
     <<: *dev-base
@@ -49,7 +49,7 @@ services:
 
   format:
     <<: *dev-base
-    command: uv run black .
+    command: uv run black backend/
 
 volumes:
   postgres_data:
