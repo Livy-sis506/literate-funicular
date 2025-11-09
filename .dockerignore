@@ -17,6 +17,7 @@ env/
 .coverage
 htmlcov/
 *.cover
+backend/tests/
 
 # Git
 .git/

@@ -37,6 +37,7 @@ services:
       - venv:/app/.venv
       - vite_node_modules:/app/vite/node_modules
       - __pycache__:/app/backend/__pycache__
+      - tests__pycache__:/app/backend/tests/__pycache__
 
   webserver:
     <<: *dev-base
@@ -55,8 +56,13 @@ services:
     <<: *dev-base
     command: uv run pylint backend/
 
+  test:
+    <<: *dev-base
+    command: uv run pytest -v backend/tests/
+
 volumes:
   postgres_data:
   venv:
   vite_node_modules:
   __pycache__:
+  tests__pycache__:
