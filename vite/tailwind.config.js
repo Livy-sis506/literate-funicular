@@ -4,5 +4,6 @@ module.exports = {
     "../templates/**/*.html",
     "../templates/**/*.j2",
     "../*.py",
+    "src/**/*.{jsx,js}",
   ],
 };
