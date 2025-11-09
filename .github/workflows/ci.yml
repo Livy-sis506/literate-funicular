@@ -27,3 +27,6 @@ jobs:
 
       - name: Format code with black
         run: uv run black --check backend/
+
+      - name: Lint code with pylint
+        run: uv run pylint backend/

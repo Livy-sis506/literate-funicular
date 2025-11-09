@@ -51,6 +51,10 @@ services:
     <<: *dev-base
     command: uv run black backend/
 
+  lint:
+    <<: *dev-base
+    command: uv run pylint backend/
+
 volumes:
   postgres_data:
   venv:
