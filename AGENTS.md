@@ -40,7 +40,7 @@ This file provides AI agents with quick reference information about the Café Fa
 
 **Frontend:**
 - React with JSX
-- Vite development server (port 3000)
+- Vite development server (port 3000), integrated with Flask Backend via https://github.com/abilian/flask-vite
 - CSS (Flexbox or Grid for responsive design)
 
 **Backend:**
