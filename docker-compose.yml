@@ -24,7 +24,7 @@ services:
       timeout: 5s
       retries: 5
 
-  webserver:
+  dev-base: &dev-base
     build:
       args: *versions
       context: .
@@ -32,17 +32,24 @@ services:
       target: development
     container_name: cafe-fausse-webserver
     env_file: .env
-    ports:
-      - "8080:8080"
-      - "3000:3000"
     volumes:
       - .:/app:cached
       - venv:/app/.venv
       - vite_node_modules:/app/vite/node_modules
       - __pycache__:/app/__pycache__
+
+  webserver:
+    <<: *dev-base
+    ports:
+      - "8080:8080"
+      - "3000:3000"
     depends_on:
       postgres:
         condition: service_healthy
+
+  fix-format:
+    <<: *dev-base
+    command: uv run black .
 
 volumes:
   postgres_data:
