@@ -24,6 +24,15 @@ services:
       timeout: 5s
       retries: 5
 
+  pgadmin4:
+    image: elestio/pgadmin:REL-9_8
+    env_file: .env
+    ports:
+    - "9112:9112"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   dev-base: &dev-base
     build:
       args: *versions
