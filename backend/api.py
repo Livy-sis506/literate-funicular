@@ -2,6 +2,11 @@
 
 from email_validator import EmailNotValidError, validate_email
 from flask import Blueprint, current_app, jsonify, request
+from sqlalchemy.exc import SQLAlchemyError
+from sqlmodel import select
+
+from database import get_session
+from models import Customer
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
 
@@ -33,7 +38,34 @@ def newsletter_subscribe():
     except EmailNotValidError as e:
         return jsonify({"success": False, "message": str(e)}), 400
 
-    # TODO: Create or update customer record
+    try:
+        session = next(get_session())
+        # Check if customer already exists
+        statement = select(Customer).where(Customer.email == email)
+        customer = session.exec(statement).first()
+
+        if customer:
+            # Update existing customer's newsletter signup status
+            customer.newsletter_signup = True
+            session.add(customer)
+        else:
+            # Create new customer record with email as name (required field)
+            customer = Customer(
+                email=email,
+                name=email,  # Use email as name for newsletter-only signups
+                newsletter_signup=True,
+            )
+            session.add(customer)
+
+        session.commit()
+        session.close()
+    except SQLAlchemyError as e:
+        current_app.logger.error("Database error during newsletter subscription: %s", e)
+        return (
+            jsonify({"success": False, "message": "Failed to process subscription"}),
+            500,
+        )
+
     return (
         jsonify({"success": True, "message": "Successfully subscribed to newsletter"}),
         201,

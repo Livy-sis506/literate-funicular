@@ -4,12 +4,18 @@ import json
 from unittest.mock import MagicMock, patch
 
 from email_validator import EmailNotValidError
+from sqlmodel import select
+
+from models import Customer
 
 
 def mock_validate_email_success(mock_validate_email, email):
     """Helper function to mock validate_email for success scenarios without DNS check"""
     mock_email_result = MagicMock()
     mock_email_result.email = email
+    mock_email_result.normalized = (
+        email  # Set normalized attribute for code that uses it
+    )
     mock_validate_email.return_value = mock_email_result
 
 
@@ -36,7 +42,7 @@ def test_newsletter_subscribe_valid_email_success(mock_validate_email, client):
 
 @patch("api.validate_email")
 def test_newsletter_subscribe_valid_email_customer_record_created(
-    mock_validate_email, client
+    mock_validate_email, client, session
 ):
     """Test newsletter subscription creates customer record"""
     mock_validate_email_success(mock_validate_email, "newcustomer@example.com")
@@ -49,14 +55,20 @@ def test_newsletter_subscribe_valid_email_customer_record_created(
     assert response.status_code == 201
     data = json.loads(response.data)
     assert data["success"] is True
-    # TODO: Check that customer record was created in database
-    # TODO: Verify customer email matches submitted email
-    # TODO: Verify newsletter_signup field is set to True
+
+    # Check that customer record was created in database
+    statement = select(Customer).where(Customer.email == "newcustomer@example.com")
+    customer = session.exec(statement).first()
+    assert customer is not None
+    # Verify customer email matches submitted email
+    assert customer.email == "newcustomer@example.com"
+    # Verify newsletter_signup field is set to True
+    assert customer.newsletter_signup is True
 
 
 @patch("api.validate_email")
 def test_newsletter_subscribe_valid_email_customer_record_updated_subscribed(
-    mock_validate_email, client
+    mock_validate_email, client, session
 ):
     """Test newsletter subscription updates existing customer record (subscribed)"""
     mock_validate_email_success(mock_validate_email, "existing@example.com")
@@ -76,8 +88,14 @@ def test_newsletter_subscribe_valid_email_customer_record_updated_subscribed(
     assert response.status_code == 201
     data = json.loads(response.data)
     assert data["success"] is True
-    # TODO: Check that customer record was updated (not duplicated)
-    # TODO: Verify newsletter_signup field is set to True
+
+    # Check that customer record was updated (not duplicated)
+    statement = select(Customer).where(Customer.email == "existing@example.com")
+    customers = session.exec(statement).all()
+    assert len(customers) == 1  # Should only be one customer record
+    customer = customers[0]
+    # Verify newsletter_signup field is set to True
+    assert customer.newsletter_signup is True
 
 
 def test_newsletter_subscribe_invalid_email_failure(client):
