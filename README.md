@@ -1,4 +1,7 @@
 # msse-web-app
+
+[![CI](https://github.com/TheWhiteSword/msse-web-app/actions/workflows/ci.yml/badge.svg)](https://github.com/TheWhiteSword/msse-web-app/actions/workflows/ci.yml)
+
 Full Stack System for Cafe Fausse using Flask and React
 
 ## Getting Started
