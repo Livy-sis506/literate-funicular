@@ -1,0 +1,14 @@
+#!/bin/bash -e
+
+# Install Python dependencies
+uv sync --frozen --no-install-project
+
+# Source nvm to make node and npm available
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+# Install frontend dependencies
+uv run flask vite install
+
+# Then exec the container's main process (what's set as CMD in the Dockerfile).
+exec "$@"

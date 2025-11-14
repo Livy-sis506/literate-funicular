@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Café Fausse</title>
+    {% if config.DEBUG %}
+    <!-- Required for React to modify DOM https://vite.dev/guide/backend-integration.html -->
+    <script type="module">
+        import RefreshRuntime from 'http://localhost:3000/@react-refresh'
+        RefreshRuntime.injectIntoGlobalHook(window)
+        window.$RefreshReg$ = () => { }
+        window.$RefreshSig$ = () => (type) => type
+        window.__vite_plugin_react_preamble_installed__ = true
+    </script>
+    {% endif %}
+    {{ vite_tags() }}
+</head>
+
+<body class="bg-gray-100">
+    <div id="root"></div>
+</body>
+
+</html>

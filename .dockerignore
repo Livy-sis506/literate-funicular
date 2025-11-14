@@ -17,6 +17,7 @@ env/
 .coverage
 htmlcov/
 *.cover
+backend/tests/
 
 # Git
 .git/
@@ -38,6 +39,7 @@ htmlcov/
 
 # Docker
 Dockerfile
+*.Dockerfile
 docker-compose.yml
 .dockerignore
 

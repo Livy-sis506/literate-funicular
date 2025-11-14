@@ -1,11 +1,18 @@
+x-versions: &versions
+  DEBIAN_VERSION: bookworm
+  NODE_VERSION: 24
+  NVM_VERSION: 0.40.3
+  POSTGRES_VERSION: 18
+  PYTHON_VERSION: 3.14
+
 services:
+
   postgres:
-    image: postgres:18-bookworm
-    container_name: cafe-fausse-db
-    environment:
-      POSTGRES_DB: cafe_fausse
-      POSTGRES_USER: cafe_admin
-      POSTGRES_PASSWORD: cafe_password
+    build:
+      args: *versions
+      dockerfile: postgres.Dockerfile
+    container_name: cafe-fausse-postgres
+    env_file: .env
     ports:
       - "5432:5432"
     volumes:
@@ -17,22 +24,54 @@ services:
       timeout: 5s
       retries: 5
 
-  backend:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      target: development
-    container_name: cafe-fausse-backend
+  pgadmin4:
+    image: elestio/pgadmin:REL-9_8
     env_file: .env
     ports:
-      - "3000:3000"
-    volumes:
-      - .:/app:cached
-      - venv:/app/.venv
+    - "9112:9112"
     depends_on:
       postgres:
         condition: service_healthy
 
+  dev-base: &dev-base
+    build:
+      args: *versions
+      context: .
+      dockerfile: webserver.Dockerfile
+      target: development
+    container_name: cafe-fausse-webserver
+    env_file: .env
+    volumes:
+      - .:/app:cached
+      - venv:/app/.venv
+      - vite_node_modules:/app/vite/node_modules
+      - __pycache__:/app/backend/__pycache__
+      - tests__pycache__:/app/backend/tests/__pycache__
+
+  webserver:
+    <<: *dev-base
+    ports:
+      - "8080:8080"
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  format:
+    <<: *dev-base
+    command: uv run black backend/
+
+  lint:
+    <<: *dev-base
+    command: uv run pylint backend/
+
+  test:
+    <<: *dev-base
+    command: uv run pytest -v backend/tests/
+
 volumes:
   postgres_data:
   venv:
+  vite_node_modules:
+  __pycache__:
+  tests__pycache__:
