@@ -1,6 +1,11 @@
 # Cafe Café Fausse
 This file provides AI agents with quick reference information about the Café Fausse web application project.
 
+## Commands
+- Formatting: `docker compose run --rm format`
+- Linting: `docker compose run --rm lint`
+- Testing: `docker compose run --rm test`
+
 ## Project Scope
 
 **Café Fausse** is a responsive full-stack web application for a fine-dining Italian restaurant.
