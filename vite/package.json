@@ -11,7 +11,7 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "autoprefixer": "^10.4.16",
+    "autoprefixer": "^10.4.22",
     "postcss": "^8.4.33",
     "tailwindcss": "^4.1.17",
     "vite": "^5.0.11"
