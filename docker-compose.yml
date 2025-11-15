@@ -56,9 +56,9 @@ services:
       - .:/app:cached
       - venv:/app/.venv
       - vite_node_modules:/app/vite/node_modules
-      - __pycache__:/app/backend/__pycache__
-      - tests__pycache__:/app/backend/tests/__pycache__
-      - models__pycache__:/app/backend/models/__pycache__
+      - /app/backend/__pycache__
+      - /app/backend/tests/__pycache__
+      - /app/backend/models/__pycache__
 
   webserver:
     <<: *dev-base
@@ -87,14 +87,11 @@ services:
       - .:/app:cached
       - venv:/app/.venv
       - vite_node_modules:/app/vite/node_modules
-      - __pycache__:/app/backend/__pycache__
-      - tests__pycache__:/app/backend/tests/__pycache__
+      - /app/backend/__pycache__
+      - /app/backend/tests/__pycache__
       - ./coverage:/app/coverage
 
 volumes:
-  __pycache__:
-  models__pycache__:
-  tests__pycache__:
   postgres_data:
   venv:
   vite_node_modules:
