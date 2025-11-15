@@ -3,10 +3,10 @@
 
 <head>
     <title>Café Fausse</title>
-    {% if config.DEBUG %}
+    {% if config.VITE_DEV_SERVER_URL %}
     <!-- Required for React to modify DOM https://vite.dev/guide/backend-integration.html -->
     <script type="module">
-        import RefreshRuntime from 'http://localhost:3000/@react-refresh'
+        import RefreshRuntime from '{{ config.VITE_DEV_SERVER_URL }}/@react-refresh'
         RefreshRuntime.injectIntoGlobalHook(window)
         window.$RefreshReg$ = () => { }
         window.$RefreshSig$ = () => (type) => type
@@ -16,7 +16,7 @@
     {{ vite_tags() }}
 </head>
 
-<body class="bg-gray-100">
+<body>
     <div id="root"></div>
 </body>
 

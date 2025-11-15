@@ -1,6 +1,8 @@
 """Flask application for Café Fausse restaurant web application"""
 
-from flask import Flask, render_template
+import os
+
+from flask import Flask, redirect, render_template
 from flask_vite import Vite
 
 from api import api_bp
@@ -10,6 +12,11 @@ from database import create_db_and_tables
 from models import Customer, Reservation  # noqa: F401  # pylint: disable=unused-import
 
 app = Flask(__name__)
+if app.debug:
+    app.config["VITE_DEV_SERVER_URL"] = (
+        f"http://localhost:{os.environ.get('VITE_PORT')}"
+    )
+
 vite = Vite(app)
 
 # Initialize database tables on startup
@@ -27,3 +34,9 @@ app.register_blueprint(api_bp)
 def hello_world():
     """Root route handler"""
     return render_template("index.html")
+
+
+@app.route("/assets/<path:filename>")
+def redirect_assets(filename):
+    """Redirect /assets/* requests to /_vite/*"""
+    return redirect(f"/_vite/{filename}")

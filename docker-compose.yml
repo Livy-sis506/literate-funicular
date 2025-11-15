@@ -81,7 +81,7 @@ services:
     <<: *dev-base
     command: uv run pytest --cov=backend --cov-report=term --cov-report=xml:coverage/coverage.xml --cov-report=html:coverage/html -v backend/tests/
     environment:
-      - CI=true
+      - TESTING=true
     volumes:
       - .:/app:cached
       - venv:/app/.venv
@@ -89,6 +89,10 @@ services:
       - /app/backend/__pycache__
       - /app/backend/tests/__pycache__
       - ./coverage:/app/coverage
+
+  vite-build:
+    <<: *dev-base
+    command: uv run flask vite build
 
 volumes:
   postgres_data:

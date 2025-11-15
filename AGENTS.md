@@ -5,6 +5,7 @@ This file provides AI agents with quick reference information about the Café Fa
 - Formatting: `docker compose run --rm format`
 - Linting: `docker compose run --rm lint`
 - Testing: `docker compose run --rm test`
+- Vite Build: `docker compose run --rm vite-build`
 
 ## Project Scope
 

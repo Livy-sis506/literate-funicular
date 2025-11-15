@@ -14,6 +14,16 @@ export default {
       },
     },
   },
+  build: {
+    manifest: true,
+    production: true,
+    assetsDir: 'assets',
+    rollupOptions: {
+      input: {
+        main: './main.js'
+      }
+    }
+  },
   server: {
     host: '0.0.0.0',
     port: process.env.VITE_PORT,

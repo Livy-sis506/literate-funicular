@@ -24,4 +24,4 @@ Full Stack System for Cafe Fausse using Flask and React
    docker compose up webserver
    ```
 
-4. The server will be accessible at http://localhost:8080
+4. The server will be accessible at http://localhost:3000 (vite server)

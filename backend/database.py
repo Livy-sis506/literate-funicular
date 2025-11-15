@@ -11,11 +11,11 @@ from sqlmodel import Session, SQLModel
 load_dotenv()
 
 # Check if running in CI/test environment
-CI = os.getenv("CI", "false").lower() == "true"
+TESTING = os.getenv("TESTING", "false").lower() == "true"
 LOG_SQL_QUERIES = os.getenv("LOG_SQL_QUERIES", "false").lower() == "true"
 
-# Use SQLite for CI/test environment, PostgreSQL for production/development
-if CI:
+# Use SQLite for ci/test environment, PostgreSQL for production/development
+if TESTING:
     # Use a file-based SQLite database in /tmp for ephemeral test storage
     # This allows multiple connections to share the same database, i.e. parallel tests
     DATABASE_URL = "sqlite:////tmp/test_cafe_fausse.db"
