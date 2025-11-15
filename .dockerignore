@@ -27,12 +27,13 @@ backend/tests/
 
 # IDE
 .claude/
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+.cursor/
 .DS_Store
+.idea/
+.vscode/
+*.swo
+*.swp
+*~
 
 # Documentation
 *.md
