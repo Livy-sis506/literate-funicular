@@ -22,6 +22,7 @@ This file provides AI agents with quick reference information about the Café Fa
 - **Reservations**: Reservation ID, Customer ID, Time Slot, Table Number
 
 ## REST API Endpoints
+- follow a resourceful REST API model
 
 **Reservations:**
 - `POST /api/reservations` - Create a new reservation
@@ -45,7 +46,8 @@ This file provides AI agents with quick reference information about the Café Fa
 
 **Frontend:**
 - React with JSX
-- Vite development server (port 3000), integrated with Flask Backend via https://github.com/abilian/flask-vite
+- Vite development server port 3000 
+- Integrated with Flask Backend via https://github.com/abilian/flask-vite
 - CSS (Flexbox or Grid for responsive design)
 
 **Backend:**
@@ -53,9 +55,10 @@ This file provides AI agents with quick reference information about the Café Fa
 - uv package manager
 - RESTful API endpoints
 - Port 8080
+- pytest as testing library
 
 **Database:**
-- PostgreSQL 18
+- PostgreSQL, see database.py
 
 **Development Environment:**
 - Docker & Docker Compose
@@ -71,6 +74,7 @@ This file provides AI agents with quick reference information about the Café Fa
 - Write modular, well-documented code
 - Follow RESTful API design principles
 - Maintain clear separation between frontend and backend
+- Implement backend, and specifically tests for the /api endpoint
 
 **Responsive Design:**
 - Support desktop, tablet, and mobile devices
