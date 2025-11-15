@@ -24,9 +24,16 @@ def mock_validate_email_error(mock_validate_email, error_message):
     mock_validate_email.side_effect = EmailNotValidError(error_message)
 
 
+def assert_customer_not_exists(session, email):
+    """Helper function to verify no customer record exists with the given email"""
+    statement = select(Customer).where(Customer.email == email)
+    customer = session.exec(statement).first()
+    assert customer is None
+
+
 @patch("api.validate_email")
-def test_newsletter_subscribe_valid_email_success(mock_validate_email, client):
-    """Test newsletter subscription with valid email returns success"""
+def test_new_customer_subscribes_successfully(mock_validate_email, client):
+    """Test that a new customer can successfully subscribe to the newsletter"""
     mock_validate_email_success(mock_validate_email, "test@example.com")
 
     response = client.post(
@@ -41,10 +48,10 @@ def test_newsletter_subscribe_valid_email_success(mock_validate_email, client):
 
 
 @patch("api.validate_email")
-def test_newsletter_subscribe_valid_email_customer_record_created(
+def test_new_customer_creates_database_record(
     mock_validate_email, client, session
 ):
-    """Test newsletter subscription creates customer record"""
+    """Test that subscribing creates a new customer record in the database"""
     mock_validate_email_success(mock_validate_email, "newcustomer@example.com")
 
     response = client.post(
@@ -67,19 +74,23 @@ def test_newsletter_subscribe_valid_email_customer_record_created(
 
 
 @patch("api.validate_email")
-def test_newsletter_subscribe_valid_email_customer_record_updated_subscribed(
+def test_existing_customer_subscribes_to_newsletter(
     mock_validate_email, client, session
 ):
-    """Test newsletter subscription updates existing customer record (subscribed)"""
+    """Test that an existing customer can subscribe without creating duplicate records"""
     mock_validate_email_success(mock_validate_email, "existing@example.com")
 
-    # First subscription
-    client.post(
-        "/api/customers/",
-        data=json.dumps({"email": "existing@example.com"}),
-        content_type="application/json",
-    )
-    # Second subscription (should update)
+
+    # Create a customer record
+    new_customer = Customer(email="existing@example.com", name="existing@example.com", newsletter_signup=True)
+    session.add(new_customer)
+    session.commit()
+
+    # Verify customer record was created
+    statement = select(Customer).where(Customer.email == "existing@example.com").where(Customer.newsletter_signup == True)
+    customer = session.exec(statement).first()
+    assert customer is not None
+
     response = client.post(
         "/api/customers/",
         data=json.dumps({"email": "existing@example.com"}),
@@ -98,8 +109,8 @@ def test_newsletter_subscribe_valid_email_customer_record_updated_subscribed(
     assert customer.newsletter_signup is True
 
 
-def test_newsletter_subscribe_invalid_email_failure(client):
-    """Test newsletter subscription with invalid email returns failure"""
+def test_invalid_email_format_rejected(client, session):
+    """Test that email with invalid format is rejected"""
     response = client.post(
         "/api/customers/",
         data=json.dumps({"email": "invalid-email"}),
@@ -110,9 +121,11 @@ def test_newsletter_subscribe_invalid_email_failure(client):
     assert data["success"] is False
     assert data["message"] == "An email address must have an @-sign."
 
+    assert_customer_not_exists(session, "invalid-email")
 
-def test_newsletter_subscribe_empty_email_failure(client):
-    """Test newsletter subscription with empty email returns failure"""
+
+def test_empty_email_rejected(client, session):
+    """Test that empty email string is rejected"""
     response = client.post(
         "/api/customers/",
         data=json.dumps({"email": ""}),
@@ -123,9 +136,11 @@ def test_newsletter_subscribe_empty_email_failure(client):
     assert data["success"] is False
     assert data["message"] == "An email address must have an @-sign."
 
+    assert_customer_not_exists(session, "")
 
-def test_newsletter_subscribe_missing_email_failure(client):
-    """Test newsletter subscription without email field returns failure"""
+
+def test_missing_email_field_rejected(client):
+    """Test that request without email field is rejected"""
     response = client.post(
         "/api/customers/",
         data=json.dumps({}),
@@ -138,8 +153,10 @@ def test_newsletter_subscribe_missing_email_failure(client):
 
 
 @patch("api.validate_email")
-def test_newsletter_subscribe_validate_email_error(mock_validate_email, client):
-    """Test newsletter subscription when validate_email raises EmailNotValidError"""
+def test_email_validation_error_handled(
+    mock_validate_email, client, session
+):
+    """Test that email validation errors are properly handled and returned"""
     error_message = "The email address is not valid."
     mock_validate_email_error(mock_validate_email, error_message)
 
@@ -152,3 +169,5 @@ def test_newsletter_subscribe_validate_email_error(mock_validate_email, client):
     data = json.loads(response.data)
     assert data["success"] is False
     assert data["message"] == error_message
+
+    assert_customer_not_exists(session, "test@example.com")

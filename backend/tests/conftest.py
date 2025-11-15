@@ -33,7 +33,7 @@ def setup_database(test_engine):  # pylint: disable=redefined-outer-name
     yield
     # Drop all tables after tests complete
     SQLModel.metadata.drop_all(test_engine)
-    
+
     # Clean up SQLite test database file if it exists
     if DATABASE_URL.startswith("sqlite:///"):
         db_path = DATABASE_URL.replace("sqlite:///", "")
@@ -49,12 +49,12 @@ def session(test_engine):  # pylint: disable=redefined-outer-name
         # Clean up: delete all data from tables after each test
         # This approach works better with SQLite than nested transactions
         test_session.rollback()
-        
+
     # Delete all data to ensure test isolation
     with Session(test_engine) as cleanup_session:
         # Import models to get all tables
         import models  # pylint: disable=import-outside-toplevel,unused-import
-        
+
         for table in reversed(SQLModel.metadata.sorted_tables):
             cleanup_session.execute(delete(table))
         cleanup_session.commit()
