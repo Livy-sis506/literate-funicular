@@ -10,26 +10,40 @@ from sqlmodel import Session, SQLModel
 # Load environment variables from .env file
 load_dotenv()
 
-# Build database URL from environment variables
-POSTGRES_USER = os.getenv("POSTGRES_USER")
-POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
-POSTGRES_SERVER = os.getenv("POSTGRES_SERVER")
-POSTGRES_DB = os.getenv("POSTGRES_DB")
+# Check if running in CI/test environment
+CI = os.getenv("CI", "false").lower() == "true"
 LOG_SQL_QUERIES = os.getenv("LOG_SQL_QUERIES", "false").lower() == "true"
 
-DATABASE_URL = (
-    f"postgresql://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
-    f"@{POSTGRES_SERVER}/{POSTGRES_DB}"
-)
+# Use SQLite for CI/test environment, PostgreSQL for production/development
+if CI:
+    # Use a file-based SQLite database in /tmp for ephemeral test storage
+    # This allows multiple connections to share the same database, i.e. parallel tests
+    DATABASE_URL = "sqlite:////tmp/test_cafe_fausse.db"
+    engine = create_engine(
+        DATABASE_URL,
+        echo=LOG_SQL_QUERIES,  # Log SQL queries in DEBUG mode
+        connect_args={"check_same_thread": False},  # Allow sharing across threads
+    )
+else:
+    # Build database URL from environment variables
+    POSTGRES_USER = os.getenv("POSTGRES_USER")
+    POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
+    POSTGRES_SERVER = os.getenv("POSTGRES_SERVER")
+    POSTGRES_DB = os.getenv("POSTGRES_DB")
 
-# Create database engine with connection pooling
-engine = create_engine(
-    DATABASE_URL,
-    echo=LOG_SQL_QUERIES,  # Log SQL queries in DEBUG mode
-    pool_pre_ping=True,  # Verify connections before using them
-    pool_size=5,  # Number of connections to maintain
-    max_overflow=10,  # Maximum overflow connections
-)
+    DATABASE_URL = (
+        f"postgresql://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
+        f"@{POSTGRES_SERVER}/{POSTGRES_DB}"
+    )
+
+    # Create database engine with connection pooling
+    engine = create_engine(
+        DATABASE_URL,
+        echo=LOG_SQL_QUERIES,  # Log SQL queries in DEBUG mode
+        pool_pre_ping=True,  # Verify connections before using them
+        pool_size=5,  # Number of connections to maintain
+        max_overflow=10,  # Maximum overflow connections
+    )
 
 
 def create_db_and_tables() -> None:
