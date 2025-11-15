@@ -30,7 +30,7 @@ def test_newsletter_subscribe_valid_email_success(mock_validate_email, client):
     mock_validate_email_success(mock_validate_email, "test@example.com")
 
     response = client.post(
-        "/api/newsletter/subscribe",
+        "/api/customers/",
         data=json.dumps({"email": "test@example.com"}),
         content_type="application/json",
     )
@@ -48,7 +48,7 @@ def test_newsletter_subscribe_valid_email_customer_record_created(
     mock_validate_email_success(mock_validate_email, "newcustomer@example.com")
 
     response = client.post(
-        "/api/newsletter/subscribe",
+        "/api/customers/",
         data=json.dumps({"email": "newcustomer@example.com"}),
         content_type="application/json",
     )
@@ -75,13 +75,13 @@ def test_newsletter_subscribe_valid_email_customer_record_updated_subscribed(
 
     # First subscription
     client.post(
-        "/api/newsletter/subscribe",
+        "/api/customers/",
         data=json.dumps({"email": "existing@example.com"}),
         content_type="application/json",
     )
     # Second subscription (should update)
     response = client.post(
-        "/api/newsletter/subscribe",
+        "/api/customers/",
         data=json.dumps({"email": "existing@example.com"}),
         content_type="application/json",
     )
@@ -101,7 +101,7 @@ def test_newsletter_subscribe_valid_email_customer_record_updated_subscribed(
 def test_newsletter_subscribe_invalid_email_failure(client):
     """Test newsletter subscription with invalid email returns failure"""
     response = client.post(
-        "/api/newsletter/subscribe",
+        "/api/customers/",
         data=json.dumps({"email": "invalid-email"}),
         content_type="application/json",
     )
@@ -114,7 +114,7 @@ def test_newsletter_subscribe_invalid_email_failure(client):
 def test_newsletter_subscribe_empty_email_failure(client):
     """Test newsletter subscription with empty email returns failure"""
     response = client.post(
-        "/api/newsletter/subscribe",
+        "/api/customers/",
         data=json.dumps({"email": ""}),
         content_type="application/json",
     )
@@ -127,7 +127,7 @@ def test_newsletter_subscribe_empty_email_failure(client):
 def test_newsletter_subscribe_missing_email_failure(client):
     """Test newsletter subscription without email field returns failure"""
     response = client.post(
-        "/api/newsletter/subscribe",
+        "/api/customers/",
         data=json.dumps({}),
         content_type="application/json",
     )
@@ -144,7 +144,7 @@ def test_newsletter_subscribe_validate_email_error(mock_validate_email, client):
     mock_validate_email_error(mock_validate_email, error_message)
 
     response = client.post(
-        "/api/newsletter/subscribe",
+        "/api/customers/",
         data=json.dumps({"email": "test@example.com"}),
         content_type="application/json",
     )

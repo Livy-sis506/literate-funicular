@@ -19,9 +19,9 @@ def ping():
     return jsonify({"status": "ok", "message": "pong"}), 200
 
 
-@api_bp.route("/newsletter/subscribe", methods=["POST"])
-def newsletter_subscribe():
-    """Subscribe to newsletter"""
+@api_bp.route("/customers/", methods=["POST"])
+def create_customer():
+    """Create or update a customer (used for newsletter subscription)"""
     data = request.get_json()
 
     if not data or "email" not in data:

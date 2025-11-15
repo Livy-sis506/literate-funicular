@@ -31,8 +31,8 @@ This file provides AI agents with quick reference information about the Café Fa
 - `GET /api/reservations/availability?timeSlot=<datetime>` - Check table availability
   - Response: `{ available: boolean, tablesRemaining?: number }`
 
-**Newsletter:**
-- `POST /api/newsletter/subscribe` - Subscribe to newsletter
+**Customers:**
+- `POST /api/customers/` - Create or update a customer (used for newsletter subscription)
   - Request: `{ email }`
   - Response: `{ success, message }`
   - Validates email format and stores in Customers table
