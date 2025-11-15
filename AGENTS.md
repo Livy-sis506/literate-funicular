@@ -60,6 +60,7 @@ This file provides AI agents with quick reference information about the Café Fa
 
 **Database:**
 - PostgreSQL, see database.py
+- SQLModel (ORM): https://sqlmodel.tiangolo.com/
 
 **Development Environment:**
 - Docker & Docker Compose
