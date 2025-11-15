@@ -19,7 +19,7 @@ class Customer(SQLModel, table=True):
     __tablename__ = "customers"
 
     id: Optional[int] = Field(default=None, primary_key=True)
-    name: Optional[str] = Field(default=None, min_length=1, max_length=255)
     email: str = Field(unique=True, index=True, max_length=255)
-    phone: Optional[str] = Field(default=None, max_length=20)
+    name: Optional[str] = Field(default=None, min_length=1, max_length=255)
     newsletter_signup: bool = Field(default=False)
+    phone: Optional[str] = Field(default=None, max_length=20)

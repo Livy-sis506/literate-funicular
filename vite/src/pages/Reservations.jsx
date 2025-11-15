@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 function Reservations() {
   const [formData, setFormData] = useState({
-    customerName: '',
+    name: '',
     email: '',
     phone: '',
     date: '',
@@ -28,13 +28,13 @@ function Reservations() {
     setMessage('');
     
     try {
-      // Combine date and time into ISO 8601 timeSlot format
-      const timeSlot = `${formData.date}T${formData.time}:00`;
+      // Combine date and time into ISO 8601 UTC format
+      const timeSlotStartsAt = `${formData.date}T${formData.time}:00`;
       
       const payload = {
-        timeSlot,
+        timeSlotStartsAt,
         numberOfGuests: parseInt(formData.numberOfGuests),
-        customerName: formData.customerName,
+        name: formData.name,
         email: formData.email,
         phone: formData.phone || undefined
       };
@@ -58,7 +58,7 @@ function Reservations() {
         });
         // Reset form after successful submission
         setFormData({
-          customerName: '',
+          name: '',
           email: '',
           phone: '',
           date: '',
@@ -95,15 +95,15 @@ function Reservations() {
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Name */}
               <div>
-                <label htmlFor="customerName" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
                   Full Name *
                 </label>
                 <input
                   type="text"
-                  id="customerName"
-                  name="customerName"
+                  id="name"
+                  name="name"
                   required
-                  value={formData.customerName}
+                  value={formData.name}
                   onChange={handleChange}
                   className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-colors"
                   placeholder="John Doe"

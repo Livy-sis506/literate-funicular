@@ -19,11 +19,23 @@ if TESTING:
     # Use a file-based SQLite database in /tmp for ephemeral test storage
     # This allows multiple connections to share the same database, i.e. parallel tests
     DATABASE_URL = "sqlite:////tmp/test_cafe_fausse.db"
+
+    from sqlalchemy import event  # pylint: disable=ungrouped-imports
+
     engine = create_engine(
         DATABASE_URL,
         echo=LOG_SQL_QUERIES,  # Log SQL queries in DEBUG mode
         connect_args={"check_same_thread": False},  # Allow sharing across threads
     )
+
+    # Enable foreign key constraints for SQLite
+    @event.listens_for(engine, "connect")
+    def enable_sqlite_foreign_keys(dbapi_connection, _connection_record):
+        """Enable foreign key constraints for SQLite connections."""
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
+
 else:
     # Build database URL from environment variables
     POSTGRES_USER = os.getenv("POSTGRES_USER")

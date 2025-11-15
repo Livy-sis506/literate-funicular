@@ -27,7 +27,7 @@ This file provides AI agents with quick reference information about the Café Fa
 
 **Reservations:**
 - `POST /api/reservations` - Create a new reservation
-  - Request: `{ timeSlot, numberOfGuests, customerName, email, phone? }`
+  - Request: `{ timeSlotStartsAt, numberOfGuests, name, email, phone? }`
   - Response: `{ success, reservationId?, tableNumber?, message }`
   - Validates availability, assigns random table (1-30), creates customer record if needed
 - `GET /api/reservations/availability?timeSlot=<datetime>` - Check table availability
