@@ -38,6 +38,7 @@ def create_customer():
     except EmailNotValidError as e:
         return jsonify({"success": False, "message": str(e)}), 400
 
+    success_status = 200
     try:
         session = next(get_session())
         # Check if customer already exists
@@ -45,6 +46,14 @@ def create_customer():
         customer = session.exec(statement).first()
 
         if customer:
+            if customer.newsletter_signup:
+                return (
+                    jsonify(
+                        {"success": True, "message": "Already subscribed to newsletter"}
+                    ),
+                    200,
+                )
+
             # Update existing customer's newsletter signup status
             customer.newsletter_signup = True
             session.add(customer)
@@ -52,10 +61,10 @@ def create_customer():
             # Create new customer record with email as name (required field)
             customer = Customer(
                 email=email,
-                name=email,  # Use email as name for newsletter-only signups
                 newsletter_signup=True,
             )
             session.add(customer)
+            success_status = 201  # HTTP 201 Created
 
         session.commit()
         session.close()
@@ -68,5 +77,5 @@ def create_customer():
 
     return (
         jsonify({"success": True, "message": "Successfully subscribed to newsletter"}),
-        201,
+        success_status,
     )

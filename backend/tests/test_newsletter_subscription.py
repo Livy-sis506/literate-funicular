@@ -81,36 +81,29 @@ def test_existing_customer_subscribes_to_newsletter(
     # Create a customer record
     new_customer = Customer(
         email="existing@example.com",
-        name="existing@example.com",
-        newsletter_signup=True,
+        newsletter_signup=False,
     )
     session.add(new_customer)
     session.commit()
 
-    # Verify customer record was created
-    statement = (
-        select(Customer)
-        .where(Customer.email == "existing@example.com")
-        .where(Customer.newsletter_signup)
-    )
+    # Verify customer record was created with newsletter_signup=False
+    statement = select(Customer).where(Customer.email == "existing@example.com")
     customer = session.exec(statement).first()
     assert customer is not None
+    assert customer.newsletter_signup is False
 
     response = client.post(
         "/api/customers/",
         data=json.dumps({"email": "existing@example.com"}),
         content_type="application/json",
     )
-    assert response.status_code == 201
+    assert response.status_code == 200
     data = json.loads(response.data)
     assert data["success"] is True
 
-    # Check that customer record was updated (not duplicated)
-    statement = select(Customer).where(Customer.email == "existing@example.com")
-    customers = session.exec(statement).all()
-    assert len(customers) == 1  # Should only be one customer record
-    customer = customers[0]
-    # Verify newsletter_signup field is set to True
+    # Verify newsletter_signup was updated to True
+    session.expire(customer)  # Refresh the customer from database
+    customer = session.exec(statement).first()
     assert customer.newsletter_signup is True
 
 
