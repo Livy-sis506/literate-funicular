@@ -14,12 +14,8 @@ RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v${NVM_VERSION}/instal
     . "$HOME/.nvm/nvm.sh" && nvm install --default ${NODE_VERSION}
 
 # Development entrypoint to install backend & frontend dependencies on startup
-COPY ./bin/development-entrypoint /usr/local/bin/
-RUN chmod +x /usr/local/bin/development-entrypoint
+RUN ln -s /app/bin/development-entrypoint /usr/local/bin/development-entrypoint
 ENTRYPOINT ["development-entrypoint"]
-
-# Expose Flask + Vite ports
-EXPOSE 8080 3000
 
 # Run processes (Flask + Vite) from Procfile
 CMD ["uv", "run", "honcho", "start"]

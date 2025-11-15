@@ -39,7 +39,7 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=${POSTGRES_DB}
     ports:
-    - "9112:9112"
+      - "${PGADMIN_LISTEN_PORT}:${PGADMIN_LISTEN_PORT}"
     depends_on:
       postgres:
         condition: service_healthy
@@ -63,8 +63,8 @@ services:
   webserver:
     <<: *dev-base
     ports:
-      - "8080:8080"
-      - "3000:3000"
+      - "${FLASK_PORT}:${FLASK_PORT}"
+      - "${VITE_PORT}:${VITE_PORT}"
     depends_on:
       postgres:
         condition: service_healthy
