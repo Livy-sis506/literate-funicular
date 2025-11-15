@@ -48,9 +48,7 @@ def test_new_customer_subscribes_successfully(mock_validate_email, client):
 
 
 @patch("api.validate_email")
-def test_new_customer_creates_database_record(
-    mock_validate_email, client, session
-):
+def test_new_customer_creates_database_record(mock_validate_email, client, session):
     """Test that subscribing creates a new customer record in the database"""
     mock_validate_email_success(mock_validate_email, "newcustomer@example.com")
 
@@ -80,14 +78,21 @@ def test_existing_customer_subscribes_to_newsletter(
     """Test that an existing customer can subscribe without creating duplicate records"""
     mock_validate_email_success(mock_validate_email, "existing@example.com")
 
-
     # Create a customer record
-    new_customer = Customer(email="existing@example.com", name="existing@example.com", newsletter_signup=True)
+    new_customer = Customer(
+        email="existing@example.com",
+        name="existing@example.com",
+        newsletter_signup=True,
+    )
     session.add(new_customer)
     session.commit()
 
     # Verify customer record was created
-    statement = select(Customer).where(Customer.email == "existing@example.com").where(Customer.newsletter_signup == True)
+    statement = (
+        select(Customer)
+        .where(Customer.email == "existing@example.com")
+        .where(Customer.newsletter_signup)
+    )
     customer = session.exec(statement).first()
     assert customer is not None
 
@@ -153,9 +158,7 @@ def test_missing_email_field_rejected(client):
 
 
 @patch("api.validate_email")
-def test_email_validation_error_handled(
-    mock_validate_email, client, session
-):
+def test_email_validation_error_handled(mock_validate_email, client, session):
     """Test that email validation errors are properly handled and returned"""
     error_message = "The email address is not valid."
     mock_validate_email_error(mock_validate_email, error_message)
