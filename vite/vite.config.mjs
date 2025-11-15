@@ -18,6 +18,13 @@ export default {
     host: '0.0.0.0',
     port: process.env.VITE_PORT,
     strictPort: true,
+    proxy: {
+      '/api': {
+        target: `http://localhost:${process.env.FLASK_PORT}`,
+        changeOrigin: true,
+        secure: false,
+      }
+    }
   },
 
   resolve: {
