@@ -21,7 +21,6 @@ services:
       - ${POSTGRES_PORT}:5432
     volumes:
       - postgres_data:/var/lib/postgresql
-      # - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U cafe_admin -d cafe_fausse"]
       interval: 10s
@@ -54,11 +53,11 @@ services:
     env_file: .env
     volumes:
       - .:/app:cached
+      - /app/backend/__pycache__
+      - /app/backend/models/__pycache__
+      - /app/backend/tests/__pycache__
       - venv:/app/.venv
       - vite_node_modules:/app/vite/node_modules
-      - /app/backend/__pycache__
-      - /app/backend/tests/__pycache__
-      - /app/backend/models/__pycache__
 
   webserver:
     <<: *dev-base
@@ -84,11 +83,12 @@ services:
       - TESTING=true
     volumes:
       - .:/app:cached
+      - ./coverage:/app/coverage
+      - /app/backend/__pycache__
+      - /app/backend/models/__pycache__
+      - /app/backend/tests/__pycache__
       - venv:/app/.venv
       - vite_node_modules:/app/vite/node_modules
-      - /app/backend/__pycache__
-      - /app/backend/tests/__pycache__
-      - ./coverage:/app/coverage
 
   vite-build:
     <<: *dev-base
