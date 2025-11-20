@@ -29,3 +29,6 @@ disable = ["W0511"]
 omit = [
     "backend/tests/*",
 ]
+
+[tool.uv]
+link-mode = "copy"
