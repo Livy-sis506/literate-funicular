@@ -3,6 +3,7 @@
 from datetime import datetime
 from typing import Annotated, Optional
 
+import phonenumbers
 from email_validator import EmailNotValidError, validate_email
 from pydantic import BaseModel, Field as PydanticField, field_validator
 
@@ -60,11 +61,28 @@ class ReservationRequest(BaseModel):
     @field_validator("phone")
     @classmethod
     def validate_phone(cls, v: Optional[str]) -> Optional[str]:
-        """Strip whitespace from phone number."""
-        if v:
-            v = v.strip()
-            return v if v else None
-        return None
+        """Validate and format phone number with US as default region."""
+        if not v:
+            return None
+
+        v = v.strip()
+        if not v:
+            return None
+
+        try:
+            # Parse phone number with US as default region
+            parsed_number = phonenumbers.parse(v, "US")
+
+            # Validate that the number is valid
+            if not phonenumbers.is_valid_number(parsed_number):
+                raise ValueError("Invalid phone number")
+
+            # Return in E164 format (e.g., +12345678900)
+            return phonenumbers.format_number(
+                parsed_number, phonenumbers.PhoneNumberFormat.E164
+            )
+        except phonenumbers.NumberParseException as e:
+            raise ValueError(f"Invalid phone number: {str(e)}") from e
 
     def get_parsed_datetime(self) -> datetime:
         """Get the parsed datetime object."""

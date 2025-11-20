@@ -35,7 +35,7 @@ def test_create_reservation_with_new_customer(mock_validate_email, client, sessi
         "numberOfGuests": 4,
         "name": "John Doe",
         "email": "newuser@example.com",
-        "phone": "555-1234",
+        "phone": "(212) 456-7890",
     }
 
     response = client.post(
@@ -57,7 +57,7 @@ def test_create_reservation_with_new_customer(mock_validate_email, client, sessi
     customer = session.exec(customer_statement).first()
     assert customer is not None
     assert customer.name == "John Doe"
-    assert customer.phone == "555-1234"
+    assert customer.phone == "+12124567890"  # E164 format
     assert customer.newsletter_signup is False
 
     # Verify reservation was created
@@ -82,7 +82,7 @@ def test_create_reservation_with_existing_customer(
     existing_customer = Customer(
         email="existing@example.com",
         name="Old Name",
-        phone="555-0000",
+        phone="+13105551000",
         newsletter_signup=True,
     )
     session.add(existing_customer)
@@ -94,7 +94,7 @@ def test_create_reservation_with_existing_customer(
         "numberOfGuests": 2,
         "name": "Updated Name",
         "email": "existing@example.com",
-        "phone": "555-9999",
+        "phone": "(310) 555-2000",
     }
 
     response = client.post(
@@ -115,7 +115,7 @@ def test_create_reservation_with_existing_customer(
     customer = session.exec(customer_statement).first()
     assert customer.id == customer_id  # Same customer
     assert customer.name == "Updated Name"  # Name updated
-    assert customer.phone == "555-9999"  # Phone updated
+    assert customer.phone == "+13105552000"  # Phone updated in E164 format
     assert customer.newsletter_signup is True  # Newsletter status unchanged
 
 
@@ -492,7 +492,7 @@ def test_delete_customer_sets_null_on_reservation(mock_validate_email, client, s
         "numberOfGuests": 2,
         "name": "Delete Test User",
         "email": "deletetest@example.com",
-        "phone": "555-9999",
+        "phone": "(415) 555-1234",
     }
 
     response = client.post(
@@ -579,3 +579,116 @@ def test_update_customer_id_cascades_to_reservation(
     reservation = session.get(Reservation, reservation_id)
     assert reservation is not None
     assert reservation.customer_id == new_customer_id
+
+
+@patch("schemas.reservation.validate_email")
+def test_phone_number_local_us_format(mock_validate_email, client, session):
+    """Test that local US phone number formats are validated and normalized"""
+    mock_validate_email_success(mock_validate_email, "usphone@example.com")
+
+    # Test various US phone number formats (all represent the same number: +1-212-555-1234)
+    test_formats = [
+        "(212) 555-1234",
+        "212-555-1234",
+        "2125551234",
+        "212.555.1234",
+    ]
+
+    for phone_format in test_formats:
+        reservation_data = {
+            "timeSlotStartsAt": "2025-12-01T19:00:00",
+            "numberOfGuests": 2,
+            "name": "US Phone Test",
+            "email": "usphone@example.com",
+            "phone": phone_format,
+        }
+
+        response = client.post(
+            "/api/reservations",
+            data=json.dumps(reservation_data),
+            content_type="application/json",
+        )
+
+        assert response.status_code == 201
+        data = json.loads(response.data)
+        assert data["success"] is True
+
+        # Verify phone number was normalized to E164 format
+        customer_statement = select(Customer).where(
+            Customer.email == "usphone@example.com"
+        )
+        customer = session.exec(customer_statement).first()
+        assert customer is not None
+        assert customer.phone == "+12125551234"
+
+        # Clean up for next iteration
+        session.delete(customer)
+        session.commit()
+
+
+@patch("schemas.reservation.validate_email")
+def test_phone_number_international_format(mock_validate_email, client, session):
+    """Test that international phone numbers (Germany) are validated correctly"""
+    mock_validate_email_success(mock_validate_email, "germany@example.com")
+
+    # Test German phone number format
+    reservation_data = {
+        "timeSlotStartsAt": "2025-12-01T19:00:00",
+        "numberOfGuests": 2,
+        "name": "German Phone Test",
+        "email": "germany@example.com",
+        "phone": "+49 30 12345678",
+    }
+
+    response = client.post(
+        "/api/reservations",
+        data=json.dumps(reservation_data),
+        content_type="application/json",
+    )
+
+    assert response.status_code == 201
+    data = json.loads(response.data)
+    assert data["success"] is True
+
+    # Verify phone number was normalized to E164 format
+    customer_statement = select(Customer).where(Customer.email == "germany@example.com")
+    customer = session.exec(customer_statement).first()
+    assert customer is not None
+    assert customer.phone == "+493012345678"
+
+
+@patch("schemas.reservation.validate_email")
+def test_phone_number_invalid_rejected(mock_validate_email, client, session):
+    """Test that invalid phone numbers are rejected"""
+    # pylint: disable=unused-argument
+    mock_validate_email_success(mock_validate_email, "invalid@example.com")
+
+    # Test various invalid phone number formats
+    invalid_phones = [
+        "123",  # Too short
+        "not-a-phone",  # Not numeric
+        "000-000-0000",  # Invalid number
+        "1234567890123456789",  # Too long
+    ]
+
+    for invalid_phone in invalid_phones:
+        reservation_data = {
+            "timeSlotStartsAt": "2025-12-01T19:00:00",
+            "numberOfGuests": 2,
+            "name": "Invalid Phone Test",
+            "email": "invalid@example.com",
+            "phone": invalid_phone,
+        }
+
+        response = client.post(
+            "/api/reservations",
+            data=json.dumps(reservation_data),
+            content_type="application/json",
+        )
+
+        assert response.status_code == 400
+        data = json.loads(response.data)
+        assert data["success"] is False
+        assert (
+            "phone" in data["message"].lower() or "invalid" in data["message"].lower()
+        )
