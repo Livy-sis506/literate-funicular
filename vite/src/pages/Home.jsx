@@ -1,6 +1,11 @@
 import { useState } from 'react';
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 import heroImage from '../assets/home-cafe-fausse.webp';
 import interiorImage from '../assets/gallery-cafe-interior.webp';
+import ribeyeSteak from '../assets/gallery-ribeye-steak.webp';
+import specialEvent from '../assets/gallery-special-event.webp';
 
 function NewsletterSection() {
   const [email, setEmail] = useState('');
@@ -75,22 +80,87 @@ function NewsletterSection() {
 }
 
 function Home() {
+  // Slider settings similar to Sono restaurant
+  const sliderSettings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 5000,
+    fade: true,
+    cssEase: 'linear',
+    pauseOnHover: true,
+    arrows: false,
+  };
+
+  // Slider slides data
+  const slides = [
+    {
+      image: heroImage,
+      title: 'Café Fausse',
+      subtitle: 'Fine Italian Dining',
+      description: 'Experience authentic Italian cuisine in an elegant atmosphere',
+    },
+    {
+      image: ribeyeSteak,
+      title: 'Award Winning',
+      subtitle: 'Brisbane\'s Best Authentic Italian Restaurant',
+      description: 'Crafted with the finest ingredients and traditional recipes',
+    },
+    {
+      image: interiorImage,
+      title: 'Tradition, Untouched',
+      subtitle: 'Authentic Italian Experience',
+      description: 'Where culinary excellence meets timeless tradition',
+    },
+    {
+      image: specialEvent,
+      title: 'Special Events',
+      subtitle: 'Memorable Dining Experiences',
+      description: 'Perfect for celebrations and intimate gatherings',
+    },
+  ];
+
   return (
     <div className="bg-gray-50">
-      {/* Hero Section */}
-      <section className="relative h-[60vh] md:h-[70vh] bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroImage})` }}></div>
-        <div className="absolute inset-0 bg-black opacity-40"></div>
-        <div className="relative z-10 text-center text-white px-4">
-          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-4">Café Fausse</h1>
-          <p className="text-xl md:text-2xl font-light mb-8">Fine Italian Dining</p>
-          <a
-            href="#/reservations"
-            className="inline-block bg-white text-gray-900 px-8 py-3 rounded-md font-medium hover:bg-gray-100 transition-colors duration-200"
-          >
-            Reserve a Table
-          </a>
-        </div>
+      {/* Hero Slider Section */}
+      <section className="relative h-[60vh] md:h-[70vh]">
+        <Slider {...sliderSettings} className="home-slider">
+          {slides.map((slide, index) => (
+            <div key={index}>
+              <div className="relative h-[60vh] md:h-[70vh] flex items-center justify-center">
+                <div 
+                  className="absolute inset-0 bg-cover bg-center" 
+                  style={{ backgroundImage: `url(${slide.image})` }}
+                ></div>
+                <div className="absolute inset-0 bg-black opacity-40"></div>
+                <div className="relative z-10 text-center text-white px-4 w-full">
+                  <h1 className="text-5xl md:text-7xl font-serif font-bold mb-4 drop-shadow-lg">{slide.title}</h1>
+                  <div className="inline-block bg-black bg-opacity-15 backdrop-blur-sm px-8 py-5 rounded-3xl mb-8">
+                    <p className="text-xl md:text-2xl font-light mb-2">
+                      {slide.subtitle}
+                    </p>
+                    {slide.description && (
+                      <p className="text-lg md:text-xl font-light max-w-2xl mx-auto">
+                        {slide.description}
+                      </p>
+                    )}
+                  </div>
+                  <div className="mt-8">
+                    <a
+                      href="#/reservations"
+                      className="inline-block bg-white text-gray-900 px-8 py-3 rounded-md font-medium hover:bg-gray-100 transition-colors duration-200 shadow-lg"
+                    >
+                      Reserve a Table
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </Slider>
       </section>
 
       {/* Welcome Section */}

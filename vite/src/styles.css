@@ -1,3 +1,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Slick Slider Custom Styles */
+.home-slider .slick-dots {
+  bottom: 30px;
+  z-index: 10;
+}
+
+.home-slider .slick-dots li button:before {
+  color: white;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+.home-slider .slick-dots li.slick-active button:before {
+  opacity: 1;
+  color: white;
+}
+
+.home-slider .slick-dots li button:hover:before {
+  opacity: 0.75;
+}
