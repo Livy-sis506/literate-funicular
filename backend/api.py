@@ -6,10 +6,10 @@ from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import select
 
-from database import get_session
-from models import Customer
-from models.reservation import Reservation, find_available_table
-from schemas.reservation import ReservationRequest
+from backend.database import get_session
+from backend.models import Customer
+from backend.models.reservation import Reservation, find_available_table
+from backend.schemas.reservation import ReservationRequest
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
 

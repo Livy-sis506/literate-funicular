@@ -6,7 +6,7 @@ from unittest.mock import MagicMock, patch
 from email_validator import EmailNotValidError
 from sqlmodel import select
 
-from models import Customer
+from backend.models import Customer
 
 
 def mock_validate_email_success(mock_validate_email, email):
@@ -31,7 +31,7 @@ def assert_customer_not_exists(session, email):
     assert customer is None
 
 
-@patch("api.validate_email")
+@patch("backend.api.validate_email")
 def test_new_customer_subscribes_successfully(mock_validate_email, client):
     """Test that a new customer can successfully subscribe to the newsletter"""
     mock_validate_email_success(mock_validate_email, "test@example.com")
@@ -47,7 +47,7 @@ def test_new_customer_subscribes_successfully(mock_validate_email, client):
     assert "message" in data
 
 
-@patch("api.validate_email")
+@patch("backend.api.validate_email")
 def test_new_customer_creates_database_record(mock_validate_email, client, session):
     """Test that subscribing creates a new customer record in the database"""
     mock_validate_email_success(mock_validate_email, "newcustomer@example.com")
@@ -71,7 +71,7 @@ def test_new_customer_creates_database_record(mock_validate_email, client, sessi
     assert customer.newsletter_signup is True
 
 
-@patch("api.validate_email")
+@patch("backend.api.validate_email")
 def test_existing_customer_subscribes_to_newsletter(
     mock_validate_email, client, session
 ):
@@ -150,7 +150,7 @@ def test_missing_email_field_rejected(client):
     assert data["message"] == "Email is required"
 
 
-@patch("api.validate_email")
+@patch("backend.api.validate_email")
 def test_email_validation_error_handled(mock_validate_email, client, session):
     """Test that email validation errors are properly handled and returned"""
     error_message = "The email address is not valid."

@@ -8,8 +8,12 @@ from email_validator import EmailNotValidError
 from sqlalchemy import text
 from sqlmodel import select
 
-from models import Customer
-from models.reservation import NUMBER_OF_TABLES, RESERVATION_DURATION_HOURS, Reservation
+from backend.models import Customer
+from backend.models.reservation import (
+    NUMBER_OF_TABLES,
+    RESERVATION_DURATION_HOURS,
+    Reservation,
+)
 
 
 def mock_validate_email_success(mock_validate_email, email):
@@ -25,7 +29,7 @@ def mock_validate_email_error(mock_validate_email, error_message):
     mock_validate_email.side_effect = EmailNotValidError(error_message)
 
 
-@patch("schemas.reservation.validate_email")
+@patch("backend.schemas.reservation.validate_email")
 def test_create_reservation_with_new_customer(mock_validate_email, client, session):
     """Test creating a reservation with a new customer"""
     mock_validate_email_success(mock_validate_email, "newuser@example.com")
@@ -71,7 +75,7 @@ def test_create_reservation_with_new_customer(mock_validate_email, client, sessi
     assert reservation.number_of_guests == 4
 
 
-@patch("schemas.reservation.validate_email")
+@patch("backend.schemas.reservation.validate_email")
 def test_create_reservation_with_existing_customer(
     mock_validate_email, client, session
 ):
@@ -119,7 +123,7 @@ def test_create_reservation_with_existing_customer(
     assert customer.newsletter_signup is True  # Newsletter status unchanged
 
 
-@patch("schemas.reservation.validate_email")
+@patch("backend.schemas.reservation.validate_email")
 def test_reservation_without_phone(mock_validate_email, client, session):
     """Test creating a reservation without phone number"""
     mock_validate_email_success(mock_validate_email, "nophone@example.com")
@@ -148,7 +152,7 @@ def test_reservation_without_phone(mock_validate_email, client, session):
     assert customer.phone is None
 
 
-@patch("schemas.reservation.validate_email")
+@patch("backend.schemas.reservation.validate_email")
 def test_all_tables_booked_returns_409(mock_validate_email, client, session):
     """Test that 409 is returned when all 30 tables are booked"""
     # pylint: disable=unused-argument
@@ -193,7 +197,7 @@ def test_all_tables_booked_returns_409(mock_validate_email, client, session):
     assert "no tables are available" in data["message"]
 
 
-@patch("schemas.reservation.validate_email")
+@patch("backend.schemas.reservation.validate_email")
 def test_overlapping_reservation_detected(mock_validate_email, client, session):
     """Test that overlapping reservations are detected correctly"""
     # pylint: disable=unused-argument
@@ -239,7 +243,7 @@ def test_overlapping_reservation_detected(mock_validate_email, client, session):
     assert data["tableNumber"] == 2  # Table 1 is occupied, so table 2 is assigned
 
 
-@patch("schemas.reservation.validate_email")
+@patch("backend.schemas.reservation.validate_email")
 def test_multiple_non_overlapping_reservations(mock_validate_email, client, session):
     """Test that multiple non-overlapping reservations for the same table succeed"""
     # pylint: disable=unused-argument
@@ -325,7 +329,7 @@ def test_invalid_email_format_returns_400(client):
 
 def test_invalid_datetime_format_returns_400(client):
     """Test that invalid datetime format returns 400 error"""
-    with patch("schemas.reservation.validate_email") as mock_validate_email:
+    with patch("backend.schemas.reservation.validate_email") as mock_validate_email:
         mock_validate_email_success(mock_validate_email, "test@example.com")
 
         reservation_data = {
@@ -349,7 +353,7 @@ def test_invalid_datetime_format_returns_400(client):
 
 def test_invalid_number_of_guests_returns_400(client):
     """Test that invalid numberOfGuests returns 400 error"""
-    with patch("schemas.reservation.validate_email") as mock_validate_email:
+    with patch("backend.schemas.reservation.validate_email") as mock_validate_email:
         mock_validate_email_success(mock_validate_email, "test@example.com")
 
         # Test with zero guests
@@ -378,7 +382,7 @@ def test_invalid_number_of_guests_returns_400(client):
 
 def test_empty_name_returns_400(client):
     """Test that empty name returns 400 error"""
-    with patch("schemas.reservation.validate_email") as mock_validate_email:
+    with patch("backend.schemas.reservation.validate_email") as mock_validate_email:
         mock_validate_email_success(mock_validate_email, "test@example.com")
 
         reservation_data = {
@@ -412,7 +416,7 @@ def test_empty_request_body_returns_400(client):
     # Flask returns HTML error for invalid JSON, check status code is sufficient
 
 
-@patch("schemas.reservation.validate_email")
+@patch("backend.schemas.reservation.validate_email")
 def test_reservation_duration_is_three_hours(mock_validate_email, client, session):
     """Test that reservations properly block tables for 3 hours"""
     # pylint: disable=unused-argument
@@ -481,7 +485,7 @@ def test_reservation_duration_is_three_hours(mock_validate_email, client, sessio
     assert data["tableNumber"] == 1
 
 
-@patch("schemas.reservation.validate_email")
+@patch("backend.schemas.reservation.validate_email")
 def test_delete_customer_sets_null_on_reservation(mock_validate_email, client, session):
     """Test that deleting a customer sets customer_id to NULL in reservation (ON DELETE SET NULL)"""
     mock_validate_email_success(mock_validate_email, "deletetest@example.com")
@@ -525,7 +529,7 @@ def test_delete_customer_sets_null_on_reservation(mock_validate_email, client, s
     assert reservation.table_number == data["tableNumber"]
 
 
-@patch("schemas.reservation.validate_email")
+@patch("backend.schemas.reservation.validate_email")
 def test_update_customer_id_cascades_to_reservation(
     mock_validate_email, client, session
 ):
@@ -581,7 +585,7 @@ def test_update_customer_id_cascades_to_reservation(
     assert reservation.customer_id == new_customer_id
 
 
-@patch("schemas.reservation.validate_email")
+@patch("backend.schemas.reservation.validate_email")
 def test_phone_number_local_us_format(mock_validate_email, client, session):
     """Test that local US phone number formats are validated and normalized"""
     mock_validate_email_success(mock_validate_email, "usphone@example.com")
@@ -626,7 +630,7 @@ def test_phone_number_local_us_format(mock_validate_email, client, session):
         session.commit()
 
 
-@patch("schemas.reservation.validate_email")
+@patch("backend.schemas.reservation.validate_email")
 def test_phone_number_international_format(mock_validate_email, client, session):
     """Test that international phone numbers (Germany) are validated correctly"""
     mock_validate_email_success(mock_validate_email, "germany@example.com")
@@ -657,7 +661,7 @@ def test_phone_number_international_format(mock_validate_email, client, session)
     assert customer.phone == "+493012345678"
 
 
-@patch("schemas.reservation.validate_email")
+@patch("backend.schemas.reservation.validate_email")
 def test_phone_number_invalid_rejected(mock_validate_email, client, session):
     """Test that invalid phone numbers are rejected"""
     # pylint: disable=unused-argument

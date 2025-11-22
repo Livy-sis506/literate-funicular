@@ -9,9 +9,12 @@ from sqlalchemy import delete
 from sqlmodel import Session, SQLModel
 
 # Add parent directory to path to import app
-sys.path.insert(0, str(Path(__file__).parent.parent))
-from database import DATABASE_URL, engine  # pylint: disable=wrong-import-position
-from app import app  # pylint: disable=wrong-import-position
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+from backend.database import (
+    DATABASE_URL,
+    engine,
+)  # pylint: disable=wrong-import-position
+from backend.app import app  # pylint: disable=wrong-import-position
 
 
 @pytest.fixture(scope="session")
@@ -26,7 +29,7 @@ def test_engine():
 def setup_database(test_engine):  # pylint: disable=redefined-outer-name
     """Create all tables once at session start, drop at end."""
     # Import models to ensure they're registered with SQLModel.metadata
-    import models  # pylint: disable=import-outside-toplevel,unused-import
+    import backend.models  # pylint: disable=import-outside-toplevel,unused-import
 
     # Create all tables
     SQLModel.metadata.create_all(test_engine)
@@ -53,7 +56,7 @@ def session(test_engine):  # pylint: disable=redefined-outer-name
     # Delete all data to ensure test isolation
     with Session(test_engine) as cleanup_session:
         # Import models to get all tables
-        import models  # pylint: disable=import-outside-toplevel,unused-import
+        import backend.models  # pylint: disable=import-outside-toplevel,unused-import
 
         for table in reversed(SQLModel.metadata.sorted_tables):
             cleanup_session.execute(delete(table))

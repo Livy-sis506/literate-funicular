@@ -6,11 +6,13 @@ import requests
 from flask import Flask, redirect, render_template, request, Response
 from flask_vite import Vite
 
-from api import api_bp
-from database import create_db_and_tables
-
 # Import models so they're registered with SQLModel metadata
-from models import Customer, Reservation  # noqa: F401  # pylint: disable=unused-import
+from backend.models import (  # pylint: disable=unused-import
+    Customer,
+    Reservation,
+)
+from backend.api import api_bp
+from backend.database import create_db_and_tables
 
 app = Flask(__name__)
 if app.debug:
