@@ -68,6 +68,21 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+  
+  webserver-production:
+    build:
+      args: *versions
+      context: .
+      dockerfile: webserver.Dockerfile
+      target: production
+    container_name: cafe-fausse-webserver-production
+    env_file: .env.production
+    ports:
+      - "${FLASK_PORT}:${FLASK_PORT}"
+      - "${VITE_PORT}:${VITE_PORT}"
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   format:
     <<: *dev-base

@@ -1,7 +1,7 @@
 """Flask application for Café Fausse restaurant web application"""
 
 import os
-
+import sys
 from flask import Flask, redirect, render_template
 from flask_vite import Vite
 
@@ -21,21 +21,33 @@ if app.debug:
 
 vite = Vite(app)
 
-# Initialize database tables on startup
-try:
-    create_db_and_tables()
-except Exception as e:
-    app.logger.error("Failed to initialize database: %s", e)
-    raise
+# Initialize database tables on startup only when running the server
+# Skip for vite commands like 'flask vite build' or 'flask vite start'
+if len(sys.argv) > 1 and sys.argv[1] == "vite":
+    # Skip database initialization for vite commands
+    pass
+else:
+    # Initialize database for 'flask run' or when running directly
+    try:
+        create_db_and_tables()
+    except Exception as e:
+        app.logger.error("Failed to initialize database: %s", e)
+        raise
 
 # Register API blueprint
 app.register_blueprint(api_bp)
 
 
 @app.route("/")
-def hello_world():
+def root():
     """Root route handler"""
     return render_template("index.html")
+
+
+@app.route("/health", methods=["GET"])
+def health():
+    """Health check endpoint"""
+    return "OK", 200
 
 
 @app.route("/assets/<path:filename>")

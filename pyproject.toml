@@ -23,6 +23,10 @@ dev = [
     "pytest-cov>=6.0.0",
 ]
 
+production = [
+    "gunicorn>=23.0.0",
+]
+
 [tool.pylint."messages control"]
 disable = ["W0511"]
 

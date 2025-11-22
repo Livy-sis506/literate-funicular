@@ -1,0 +1,76 @@
+service: cafe-fausse
+
+image: creepseep/cafe-fausse
+
+servers:
+  web:
+    hosts:
+      - cafe-fausse.gimbatschki.de
+    options:
+      network: "cafe-fausse-network"
+
+# Kamal proxy configuration
+proxy:
+  ssl: true # Let's Encrypt SSL
+  host: cafe-fausse.gimbatschki.de
+  app_port: 8080 # Flask port
+  healthcheck:
+    path: /health
+
+# Credentials for dockerhub registry
+registry:
+  username: creepseep
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+# Inject ENV variables into containers (secrets come from .kamal/secrets)
+env:
+  secret:
+    - POSTGRES_PASSWORD
+  clear:
+    FLASK_APP: backend/app.py
+    FLASK_DEBUG: false
+    FLASK_PORT: 8080
+    LOG_SQL_QUERIES: false
+    POSTGRES_DB: cafe_fausse
+    POSTGRES_PORT: 5432
+    POSTGRES_SERVER: cafe-fausse-postgres
+    POSTGRES_USER: cafe_admin
+    UV_DEV: 0
+
+# Bridge fingerprinted assets, like JS and CSS, between versions to avoid
+# hitting 404 on in-flight requests. Combines all files from new and old
+# version inside the asset_path.
+asset_path: /app/vite/dist/assets
+
+# Configure Docker builder setup
+builder:
+  arch: amd64
+  dockerfile: webserver.Dockerfile
+  target: production
+  args: # Make sure to keep these in sync with x-versions in the docker-compose file
+    DEBIAN_VERSION: "bookworm"
+    NODE_VERSION: "24"
+    NVM_VERSION: "0.40.3"
+    POSTGRES_VERSION: "18"
+    PYTHON_VERSION: "3.14"
+    COMMIT_HASH: $(git rev-parse HEAD)
+
+# Configure Postgres DB, running on the same host in a separate container
+accessories:
+  postgres:
+    image: postgres:18-bookworm # Keep in sync with version in docker-compose file
+    host: cafe-fausse.gimbatschki.de
+    port: 5432
+    env:
+      clear:
+        POSTGRES_USER: "cafe_admin"
+        POSTGRES_DB: "cafe_fausse"
+      secret:
+        - POSTGRES_PASSWORD
+    options:
+      # Private network bridge between webserver and postgres container:
+      # `docker network create -d bridge cafe-fausse-network`
+      network: "cafe-fausse-network" 
+    volumes:
+      - /home/cafe-fausse-gimbatschki-de/postgres_data:/var/lib/postgresql:rw

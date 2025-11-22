@@ -14,14 +14,6 @@ from backend.schemas.reservation import ReservationRequest
 api_bp = Blueprint("api", __name__, url_prefix="/api")
 
 
-@api_bp.route("/ping", methods=["GET"])
-def ping():
-    """Health check endpoint - only available in debug mode"""
-    if not current_app.debug:
-        return jsonify({"error": "Not Found"}), 404
-    return jsonify({"status": "ok", "message": "pong"}), 200
-
-
 @api_bp.route("/customers/", methods=["POST"])
 def create_customer():
     """Create or update a customer (used for newsletter subscription)"""
@@ -74,7 +66,12 @@ def create_customer():
     except SQLAlchemyError as e:
         current_app.logger.error("Database error during newsletter subscription: %s", e)
         return (
-            jsonify({"success": False, "message": "Failed to process subscription"}),
+            jsonify(
+                {
+                    "success": False,
+                    "message": "Failed to process newsletter subscription",
+                }
+            ),
             500,
         )
 
