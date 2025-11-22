@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
 # Install Python dependencies
-uv sync --frozen --no-install-project
+uv sync --dev --frozen --no-install-project
 
 # Source nvm to make node and npm available
 export NVM_DIR="$HOME/.nvm"
