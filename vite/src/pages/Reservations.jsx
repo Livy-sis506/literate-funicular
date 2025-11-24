@@ -14,13 +14,54 @@ function Reservations() {
   const [message, setMessage] = useState('');
   const [reservationDetails, setReservationDetails] = useState(null);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const [phoneError, setPhoneError] = useState('');
+
+const validatePhone = (phone) => {
+  if (phone === '') {
+    setPhoneError('');
+    return true;
+  }
+  
+  const phoneRegex = /^\(\d{3}\) \d{3}-\d{4}$/;
+  if (!phoneRegex.test(phone)) {
+    setPhoneError('Please enter phone in format: (415) 555-0123');
+    return false;
+  }
+  
+  setPhoneError('');
+  return true;
+};
+
+const formatPhone = (input) => {
+  const numbers = input.replace(/\D/g, '');
+  const limitedNumbers = numbers.slice(0, 10);
+  
+  if (limitedNumbers.length === 0) return '';
+  if (limitedNumbers.length <= 3) return `(${limitedNumbers}`;
+  if (limitedNumbers.length <= 6) return `(${limitedNumbers.slice(0, 3)}) ${limitedNumbers.slice(3)}`;
+  return `(${limitedNumbers.slice(0, 3)}) ${limitedNumbers.slice(3, 6)}-${limitedNumbers.slice(6)}`;
+};
+
+const handleChange = (e) => {
+  const { name, value } = e.target;
+  
+  if (name === 'phone') {
+    const formattedPhone = formatPhone(value);
+    setFormData(prev => ({
+      ...prev,
+      [name]: formattedPhone
+    }));
+    validatePhone(formattedPhone);
+  } else {
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
-  };
+  }
+};
+
+
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -129,19 +170,24 @@ function Reservations() {
 
               {/* Phone */}
               <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                  Phone Number
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-colors"
-                  placeholder="(415) 555-0123"
-                />
-              </div>
+  <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
+    Phone Number
+  </label>
+  <input
+    type="tel"
+    id="phone"
+    name="phone"
+    value={formData.phone}
+    onChange={handleChange}
+    className={`w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-colors ${
+      phoneError ? 'border-red-500' : 'border-gray-300'
+    }`}
+    placeholder="(415) 555-0123"
+  />
+  {phoneError && (
+    <p className="mt-1 text-sm text-red-600">{phoneError}</p>
+  )}
+</div>
 
               {/* Date and Time */}
               <div className="grid grid-cols-2 gap-4">
