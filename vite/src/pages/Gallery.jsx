@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import cafeInterior from '../assets/gallery-cafe-interior.webp';
 import ribeyeSteak from '../assets/gallery-ribeye-steak.webp';
 import specialEvent from '../assets/gallery-special-event.webp';
@@ -43,6 +43,38 @@ function Gallery() {
     setLightboxOpen(false);
     setSelectedImage(null);
   };
+
+  const goToNextImage = () => {
+    if (!selectedImage) return;
+    const currentIndex = galleryImages.findIndex(img => img.id === selectedImage.id);
+    const nextIndex = (currentIndex + 1) % galleryImages.length;
+    setSelectedImage(galleryImages[nextIndex]);
+  };
+
+  const goToPreviousImage = () => {
+    if (!selectedImage) return;
+    const currentIndex = galleryImages.findIndex(img => img.id === selectedImage.id);
+    const previousIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+    setSelectedImage(galleryImages[previousIndex]);
+  };
+
+  // Keyboard navigation
+  useEffect(() => {
+    if (!lightboxOpen) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowRight') {
+        goToNextImage();
+      } else if (e.key === 'ArrowLeft') {
+        goToPreviousImage();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxOpen, selectedImage]);
 
   return (
     <div className="bg-gray-50">
@@ -190,14 +222,45 @@ function Gallery() {
           className="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4"
           onClick={closeLightbox}
         >
+          {/* Close button */}
           <button
             className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors z-10"
             onClick={closeLightbox}
+            aria-label="Close lightbox"
           >
             <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
+
+          {/* Previous button */}
+          <button
+            className="absolute left-4 text-white hover:text-gray-300 transition-colors z-10 p-2 hover:bg-white hover:bg-opacity-10 rounded-full"
+            onClick={(e) => {
+              e.stopPropagation();
+              goToPreviousImage();
+            }}
+            aria-label="Previous image"
+          >
+            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          {/* Next button */}
+          <button
+            className="absolute right-4 text-white hover:text-gray-300 transition-colors z-10 p-2 hover:bg-white hover:bg-opacity-10 rounded-full"
+            onClick={(e) => {
+              e.stopPropagation();
+              goToNextImage();
+            }}
+            aria-label="Next image"
+          >
+            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
           <div className="max-w-4xl w-full">
             <img
               src={selectedImage.src}
@@ -207,6 +270,9 @@ function Gallery() {
             />
             <div className="text-white text-center mt-4">
               <div className="text-xl font-semibold">{selectedImage.alt}</div>
+              <div className="text-sm text-gray-400 mt-2">
+                Use arrow keys to navigate • Press Esc to close
+              </div>
             </div>
           </div>
         </div>
