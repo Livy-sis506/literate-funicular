@@ -34,7 +34,7 @@ class Reservation(SQLModel, table=True):
     )
     number_of_guests: int = Field(ge=1)
     table_number: int = Field(ge=1, le=NUMBER_OF_TABLES)  # Table numbers from 1 to 30
-    time_slot_starts_at: datetime
+    time_slot_starts_at: datetime = Field()
 
 
 # BRIN index on time_slot_starts_at for efficient range queries
