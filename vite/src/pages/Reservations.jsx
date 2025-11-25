@@ -45,7 +45,23 @@ const formatPhone = (input) => {
 const handleChange = (e) => {
   const { name, value } = e.target;
   
-  if (name === 'phone') {
+  if (name === 'name') {
+    // Allow only English letters and single spaces between words
+    const filteredValue = value
+      // Remove any characters that are not English letters or spaces
+      .replace(/[^a-zA-Z\s]/g, '')
+      // Replace multiple consecutive spaces with single space
+      .replace(/\s+/g, ' ')
+      // Remove space at the beginning
+      .replace(/^\s+/, '')
+      // Limit length to 50 characters
+      .slice(0, 50);
+    
+    setFormData(prev => ({
+      ...prev,
+      [name]: filteredValue
+    }));
+  } else if (name === 'phone') {
     const formattedPhone = formatPhone(value);
     setFormData(prev => ({
       ...prev,
