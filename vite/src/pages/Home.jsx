@@ -11,11 +11,17 @@ function NewsletterSection() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState(null);
   const [message, setMessage] = useState('');
+  const [isEmailValid, setIsEmailValid] = useState(false);
+
+  const handleEmailChange = (e) => {
+    setEmail(e.target.value);
+    setIsEmailValid(e.target.validity.valid);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('loading');
-    
+
     try {
       const response = await fetch('/api/customers/', {
         method: 'POST',
@@ -24,13 +30,14 @@ function NewsletterSection() {
         },
         body: JSON.stringify({ email }),
       });
-      
+
       const data = await response.json();
-      
+
       if (response.ok && data.success) {
         setStatus('success');
         setMessage(data.message || 'Successfully subscribed to our newsletter!');
         setEmail('');
+        setIsEmailValid(false);
       } else {
         setStatus('error');
         setMessage(data.message || 'Failed to subscribe. Please try again.');
@@ -51,14 +58,14 @@ function NewsletterSection() {
           <input
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={handleEmailChange}
             required
             placeholder="Enter your email"
             className="px-4 py-3 rounded-md text-gray-900 flex-grow max-w-md focus:outline-none focus:ring-2 focus:ring-gray-500"
           />
           <button
             type="submit"
-            disabled={status === 'loading'}
+            disabled={status === 'loading' || !isEmailValid}
             className="px-8 py-3 bg-white text-gray-900 rounded-md font-medium hover:bg-gray-100 transition-colors duration-200 disabled:bg-gray-400 disabled:cursor-not-allowed"
           >
             {status === 'loading' ? 'Subscribing...' : 'Subscribe'}
@@ -131,8 +138,8 @@ function Home() {
           {slides.map((slide, index) => (
             <div key={index}>
               <div className="relative h-[60vh] md:h-[70vh] flex items-center justify-center">
-                <div 
-                  className="absolute inset-0 bg-cover bg-center" 
+                <div
+                  className="absolute inset-0 bg-cover bg-center"
                   style={{ backgroundImage: `url(${slide.image})` }}
                 ></div>
                 <div className="absolute inset-0 bg-black opacity-40"></div>
@@ -180,9 +187,9 @@ function Home() {
             </p>
           </div>
           <div className="aspect-[4/3] bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg shadow-lg overflow-hidden">
-            <img 
-              src={interiorImage} 
-              alt="Restaurant Interior" 
+            <img
+              src={interiorImage}
+              alt="Restaurant Interior"
               className="w-full h-full object-cover"
             />
           </div>
