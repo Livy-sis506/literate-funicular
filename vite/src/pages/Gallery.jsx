@@ -261,14 +261,14 @@ function Gallery() {
             </svg>
           </button>
 
-          <div className="max-w-4xl w-full">
+          <div className="max-w-4xl w-full flex flex-col items-center max-h-[90vh]">
             <img
               src={selectedImage.src}
               alt={selectedImage.alt}
-              className="w-full h-auto rounded-lg"
+              className="w-full h-auto max-h-[calc(90vh-3rem)] object-contain rounded-lg"
               onClick={(e) => e.stopPropagation()}
             />
-            <div className="text-white text-center mt-4">
+            <div className="text-white text-center mt-4 flex-shrink-0">
               <div className="text-xl font-semibold">{selectedImage.alt}</div>
               <div className="text-sm text-gray-400 mt-2">
                 Use arrow keys to navigate • Press Esc to close
