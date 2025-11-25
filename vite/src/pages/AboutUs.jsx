@@ -124,45 +124,6 @@ function AboutUs() {
           ))}
         </div>
       </section>
-
-      {/* Awards/Recognition Section */}
-      <section className="bg-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 text-center mb-12">
-            Awards & Recognition
-          </h2>
-          
-          <div className="max-w-3xl mx-auto space-y-6">
-            <div className="bg-gradient-to-br from-gray-50 to-white p-6 border-2 border-gray-200 rounded-lg hover:border-gray-400 transition-colors">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900">Culinary Excellence Award</h3>
-                  <p className="text-gray-600 mt-1">Recognized for outstanding culinary achievement</p>
-                </div>
-                <div className="text-2xl font-bold text-gray-900">2022</div>
-              </div>
-            </div>
-            <div className="bg-gradient-to-br from-gray-50 to-white p-6 border-2 border-gray-200 rounded-lg hover:border-gray-400 transition-colors">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900">Restaurant of the Year</h3>
-                  <p className="text-gray-600 mt-1">Premier dining destination award</p>
-                </div>
-                <div className="text-2xl font-bold text-gray-900">2023</div>
-              </div>
-            </div>
-            <div className="bg-gradient-to-br from-gray-50 to-white p-6 border-2 border-gray-200 rounded-lg hover:border-gray-400 transition-colors">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900">Best Fine Dining Experience</h3>
-                  <p className="text-gray-600 mt-1">Foodie Magazine</p>
-                </div>
-                <div className="text-2xl font-bold text-gray-900">2023</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
