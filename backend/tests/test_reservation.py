@@ -696,3 +696,29 @@ def test_phone_number_invalid_rejected(mock_validate_email, client, session):
         assert (
             "phone" in data["message"].lower() or "invalid" in data["message"].lower()
         )
+
+
+@patch("backend.schemas.reservation.validate_email")
+def test_past_time_slot_rejected(mock_validate_email, client, session):
+    """Test that reservations with time slots in the past are rejected"""
+    # pylint: disable=unused-argument
+    mock_validate_email_success(mock_validate_email, "past@example.com")
+
+    # Try to book a time slot in the past (1 year ago)
+    reservation_data = {
+        "timeSlotStartsAt": "2024-01-01T19:00:00",
+        "numberOfGuests": 2,
+        "name": "Past Test User",
+        "email": "past@example.com",
+    }
+
+    response = client.post(
+        "/api/reservations",
+        data=json.dumps(reservation_data),
+        content_type="application/json",
+    )
+
+    assert response.status_code == 400
+    data = json.loads(response.data)
+    assert data["success"] is False
+    assert "past" in data["message"].lower()

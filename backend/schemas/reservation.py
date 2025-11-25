@@ -50,13 +50,15 @@ class ReservationRequest(BaseModel):
     def parse_datetime(cls, v: str) -> str:
         """Parse and validate ISO 8601 datetime string."""
         try:
-            # Store parsed datetime for later use
-            datetime.fromisoformat(v.replace("Z", "+00:00"))
-            return v
+            parsed_dt = datetime.fromisoformat(v.replace("Z", "+00:00"))
         except (ValueError, AttributeError) as e:
             raise ValueError(
                 f"Invalid datetime format. Use ISO 8601 format: {str(e)}"
             ) from e
+
+        if parsed_dt < datetime.now():
+            raise ValueError("Cannot book a time slot in the past")
+        return v
 
     @field_validator("phone")
     @classmethod
