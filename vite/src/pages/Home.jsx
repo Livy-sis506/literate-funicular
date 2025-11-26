@@ -57,7 +57,8 @@ function NewsletterSection() {
     <section className="bg-gray-900 text-white py-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 className="text-3xl font-serif font-bold mb-4">Stay Updated</h2>
-        <p className="text-gray-300 mb-8">Subscribe to our newsletter for special offers and events</p>
+        <p className="text-gray-300 mb-4">Subscribe to our newsletter for special offers, seasonal menus, and exclusive events. We send approximately one email per month—just enough to keep you in the loop without cluttering your inbox.</p>
+        <p className="text-gray-400 text-sm mb-8">You can contact us anytime to unsubscribe at <a href="mailto:unsubscribe@cafefausse.com" className="underline hover:text-gray-300 transition-colors">unsubscribe@cafefausse.com</a>.</p>
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 justify-center">
           <input
             type="email"
