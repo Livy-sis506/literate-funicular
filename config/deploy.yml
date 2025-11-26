@@ -27,6 +27,7 @@ registry:
 env:
   secret:
     - POSTGRES_PASSWORD
+    - SECRET_KEY
   clear:
     FLASK_APP: backend/app.py
     FLASK_DEBUG: false

@@ -4,6 +4,7 @@ import os
 import sys
 from flask import Flask, redirect, render_template
 from flask_vite import Vite
+from flask_wtf.csrf import CSRFProtect
 
 # Import models so they're registered with SQLModel metadata
 from backend.models import (  # pylint: disable=unused-import
@@ -14,12 +15,20 @@ from backend.api import api_bp
 from backend.database import create_db_and_tables
 
 app = Flask(__name__)
+
+# Configure SECRET_KEY for CSRF protection
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-key-change-in-production")
+
 if app.debug:
     app.config["VITE_DEV_SERVER_URL"] = (
         f"http://localhost:{os.environ.get('VITE_PORT')}"
     )
 
 vite = Vite(app)
+
+# Initialize CSRF protection
+csrf = CSRFProtect()
+csrf.init_app(app)
 
 # Initialize database tables on startup only when running the server
 # Skip for vite commands like 'flask vite build' or 'flask vite start'

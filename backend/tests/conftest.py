@@ -69,6 +69,7 @@ def app_instance():
     app.config.update(
         {
             "TESTING": True,
+            "WTF_CSRF_ENABLED": False,  # Disable CSRF for testing
         }
     )
     yield app

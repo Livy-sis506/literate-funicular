@@ -23,10 +23,14 @@ function NewsletterSection() {
     setStatus('loading');
 
     try {
+      // Get CSRF token from meta tag
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+
       const response = await fetch('/api/customers/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'X-CSRFToken': csrfToken,
         },
         body: JSON.stringify({ email }),
       });
