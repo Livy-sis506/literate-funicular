@@ -1,5 +1,12 @@
 import Navigation from './Navigation';
 
+import facebookIcon from '../assets/icons/facebook w.png';
+import instagramIcon from '../assets/icons/instagram w.png';
+import twitterIcon from '../assets/icons/twitter w.png';
+import tiktokIcon from '../assets/icons/tiktok w.png';
+import snapchatIcon from '../assets/icons/snapchat w.png';
+
+
 function Layout({ children }) {
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
@@ -29,8 +36,56 @@ function Layout({ children }) {
             {/* Social/Additional */}
             <div>
               <h3 className="text-lg font-semibold mb-3">Follow Us</h3>
-              <p className="text-gray-300 text-sm">Stay connected for updates and special events</p>
+              <p className="text-gray-300 text-sm mb-4">Stay connected for updates and special events</p>
               {/* Placeholder for social media icons */}
+              <div className="flex space-x-3">
+  {/* Facebook Icon */}
+  <a href="#" className="block w-8 h-8">
+    <img 
+      src={facebookIcon} 
+      alt="Follow us on Facebook" 
+      className="w-full h-full object-contain"
+    />
+  </a>
+  
+  {/* Instagram Icon */}
+  <a href="#" className="block w-8 h-8">
+    <img 
+      src={instagramIcon} 
+      alt="Follow us on Instagram" 
+      className="w-full h-full object-contain"
+    />
+  </a>
+  
+  {/* Twitter (X) Icon */}
+  <a href="#" className="block w-8 h-8">
+    <img 
+      src={twitterIcon} 
+      alt="Follow us on Twitter" 
+      className="w-full h-full object-contain"
+    />
+  </a>
+
+{/* Snapchat Icon */}
+<a href="#" className="block w-8 h-8">
+    <img 
+      src={snapchatIcon} 
+      alt="Follow us on Snbapchat" 
+      className="w-full h-full object-contain"
+    />
+  </a>
+
+{/* Tiktok Icon */}
+<a href="#" className="block w-8 h-8">
+    <img 
+      src={tiktokIcon} 
+      alt="Follow us on Tiktok" 
+      className="w-full h-full object-contain"
+    />
+  </a>
+
+
+</div>
             </div>
           </div>
           
