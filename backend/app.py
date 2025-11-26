@@ -16,11 +16,6 @@ from backend.database import create_db_and_tables
 
 app = Flask(__name__)
 
-# Configure SECRET_KEY for CSRF protection
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
-if not app.config["SECRET_KEY"]:
-    raise RuntimeError("SECRET_KEY must be set")
-
 if app.debug:
     app.config["VITE_DEV_SERVER_URL"] = (
         f"http://localhost:{os.environ.get('VITE_PORT')}"
@@ -38,6 +33,11 @@ if len(sys.argv) > 1 and sys.argv[1] == "vite":
     # Skip database initialization for vite commands
     pass
 else:
+    # Configure SECRET_KEY for CSRF protection
+    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
+    if not app.config["SECRET_KEY"]:
+        raise RuntimeError("SECRET_KEY must be set")
+
     # Initialize database for 'flask run' or when running directly
     try:
         create_db_and_tables()
