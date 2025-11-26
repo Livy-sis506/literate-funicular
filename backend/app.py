@@ -2,7 +2,7 @@
 
 import os
 import sys
-from flask import Flask, redirect, render_template
+from flask import Flask, render_template, redirect
 from flask_vite import Vite
 from flask_wtf.csrf import CSRFProtect
 
@@ -17,7 +17,9 @@ from backend.database import create_db_and_tables
 app = Flask(__name__)
 
 # Configure SECRET_KEY for CSRF protection
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-key-change-in-production")
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
+if not app.config["SECRET_KEY"]:
+    raise RuntimeError("SECRET_KEY must be set")
 
 if app.debug:
     app.config["VITE_DEV_SERVER_URL"] = (
@@ -63,3 +65,24 @@ def health():
 def redirect_assets(filename):
     """Redirect /assets/* requests to /_vite/*"""
     return redirect(f"/_vite/{filename}")
+
+
+# Serve vite assets in debug mode
+if app.debug:
+    from flask import send_from_directory  # pylint: disable=ungrouped-imports
+
+    @app.route("/src/assets/<path:filename>")
+    def serve_src_assets(filename):
+        """Serve assets from vite/src/assets directory in debug mode"""
+        assets_dir = os.path.join(
+            os.path.dirname(__file__), "..", "vite", "src", "assets"
+        )
+        return send_from_directory(assets_dir, filename)
+
+    @app.route("/node_modules/<path:filename>")
+    def serve_node_modules_assets(filename):
+        """Serve assets from vite/node_modules directory in debug mode"""
+        assets_dir = os.path.join(
+            os.path.dirname(__file__), "..", "vite", "node_modules"
+        )
+        return send_from_directory(assets_dir, filename)
