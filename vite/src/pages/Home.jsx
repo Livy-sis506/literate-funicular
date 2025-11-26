@@ -209,8 +209,18 @@ function Home() {
                 </svg>
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Location</h3>
-              <p className="text-gray-600">1234 Culinary Ave, Suite 100</p>
-              <p className="text-gray-600">Washington, DC 20002</p>
+
+
+              <a
+                href="https://maps.google.com/?q=1234 Culinary Ave, Suite 100, Washington, DC 20002"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-600 hover:text-gray-900 transition-colors cursor-pointer block"
+              >
+                1234 Culinary Ave, Suite 100<br />
+                Washington, DC 20002
+              </a>
+
             </div>
 
             {/* Hours */}
