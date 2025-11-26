@@ -248,8 +248,16 @@ function Home() {
                 </svg>
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Contact</h3>
-              <p className="text-gray-600">(202) 555-4567</p>
-              <p className="text-gray-600">info@cafefausse.com</p>
+              <p className="text-gray-600">
+                <a href="tel:2025554567" className="hover:text-gray-900 transition-colors">
+                  (202) 555-4567
+                </a>
+              </p>
+              <p className="text-gray-600">
+                <a href="mailto:info@cafefausse.com" className="hover:text-gray-900 transition-colors">
+                  info@cafefausse.com
+                </a>
+              </p>
             </div>
           </div>
         </div>

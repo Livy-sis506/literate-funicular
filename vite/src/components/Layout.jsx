@@ -20,75 +20,86 @@ function Layout({ children }) {
             {/* Contact Info */}
             <div>
               <h3 className="text-lg font-semibold mb-3">Contact</h3>
-              <p className="text-gray-300 text-sm">1234 Culinary Ave, Suite 100</p>
-              <p className="text-gray-300 text-sm">Washington, DC 20002</p>
-              <p className="text-gray-300 text-sm mt-2">Phone: (202) 555-4567</p>
-              <p className="text-gray-300 text-sm">Email: info@cafefausse.com</p>
+              <a
+                href="https://maps.google.com/?q=1234 Culinary Ave, Suite 100, Washington, DC 20002"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 hover:text-white transition-colors text-sm block"
+              >
+                1234 Culinary Ave, Suite 100<br />
+                Washington, DC 20002
+              </a>
+              <p className="text-gray-300 text-sm mt-2">
+                Phone: <a href="tel:2025554567" className="hover:text-white transition-colors">(202) 555-4567</a>
+              </p>
+              <p className="text-gray-300 text-sm">
+                Email: <a href="mailto:info@cafefausse.com" className="hover:text-white transition-colors">info@cafefausse.com</a>
+              </p>
             </div>
-            
+
             {/* Hours */}
             <div>
               <h3 className="text-lg font-semibold mb-3">Hours</h3>
               <p className="text-gray-300 text-sm">Monday - Saturday: 5:00 PM - 11:00 PM</p>
               <p className="text-gray-300 text-sm">Sunday: 5:00 PM - 9:00 PM</p>
             </div>
-            
+
             {/* Social/Additional */}
             <div>
               <h3 className="text-lg font-semibold mb-3">Follow Us</h3>
               <p className="text-gray-300 text-sm mb-4">Stay connected for updates and special events</p>
               {/* Placeholder for social media icons */}
               <div className="flex space-x-3">
-  {/* Facebook Icon */}
-  <a href="#" className="block w-8 h-8">
-    <img 
-      src={facebookIcon} 
-      alt="Follow us on Facebook" 
-      className="w-full h-full object-contain"
-    />
-  </a>
-  
-  {/* Instagram Icon */}
-  <a href="#" className="block w-8 h-8">
-    <img 
-      src={instagramIcon} 
-      alt="Follow us on Instagram" 
-      className="w-full h-full object-contain"
-    />
-  </a>
-  
-  {/* Twitter (X) Icon */}
-  <a href="#" className="block w-8 h-8">
-    <img 
-      src={twitterIcon} 
-      alt="Follow us on Twitter" 
-      className="w-full h-full object-contain"
-    />
-  </a>
+                {/* Facebook Icon */}
+                <a href="#" className="block w-8 h-8">
+                  <img
+                    src={facebookIcon}
+                    alt="Follow us on Facebook"
+                    className="w-full h-full object-contain"
+                  />
+                </a>
 
-{/* Snapchat Icon */}
-<a href="#" className="block w-8 h-8">
-    <img 
-      src={snapchatIcon} 
-      alt="Follow us on Snbapchat" 
-      className="w-full h-full object-contain"
-    />
-  </a>
+                {/* Instagram Icon */}
+                <a href="#" className="block w-8 h-8">
+                  <img
+                    src={instagramIcon}
+                    alt="Follow us on Instagram"
+                    className="w-full h-full object-contain"
+                  />
+                </a>
 
-{/* Tiktok Icon */}
-<a href="#" className="block w-8 h-8">
-    <img 
-      src={tiktokIcon} 
-      alt="Follow us on Tiktok" 
-      className="w-full h-full object-contain"
-    />
-  </a>
+                {/* Twitter (X) Icon */}
+                <a href="#" className="block w-8 h-8">
+                  <img
+                    src={twitterIcon}
+                    alt="Follow us on Twitter"
+                    className="w-full h-full object-contain"
+                  />
+                </a>
+
+                {/* Snapchat Icon */}
+                <a href="#" className="block w-8 h-8">
+                  <img
+                    src={snapchatIcon}
+                    alt="Follow us on Snbapchat"
+                    className="w-full h-full object-contain"
+                  />
+                </a>
+
+                {/* Tiktok Icon */}
+                <a href="#" className="block w-8 h-8">
+                  <img
+                    src={tiktokIcon}
+                    alt="Follow us on Tiktok"
+                    className="w-full h-full object-contain"
+                  />
+                </a>
 
 
-</div>
+              </div>
             </div>
           </div>
-          
+
           <div className="mt-8 pt-8 border-t border-gray-800 text-center">
             <p className="text-gray-400 text-sm">© 2024 Café Fausse. All rights reserved.</p>
           </div>
