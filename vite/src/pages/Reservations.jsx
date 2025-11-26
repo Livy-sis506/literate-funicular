@@ -15,8 +15,12 @@ function Reservations() {
   const [reservationDetails, setReservationDetails] = useState(null);
 
   const [phoneError, setPhoneError] = useState('');
+  const [dateError, setDateError] = useState('');
   const [isEmailValid, setIsEmailValid] = useState(false);
   const [isFormValid, setIsFormValid] = useState(false);
+
+  // Get today's date in YYYY-MM-DD format for min date validation
+  const today = new Date().toISOString().split('T')[0];
 
   const validatePhone = (phone) => {
     if (phone === '') {
@@ -31,6 +35,24 @@ function Reservations() {
     }
 
     setPhoneError('');
+    return true;
+  };
+
+  const validateDate = (date) => {
+    if (date === '') {
+      setDateError('');
+      return true;
+    }
+
+    const selectedDate = new Date(date);
+    const todayDate = new Date(today);
+
+    if (selectedDate < todayDate) {
+      setDateError('Date may not be in the past.');
+      return false;
+    }
+
+    setDateError('');
     return true;
   };
 
@@ -51,7 +73,8 @@ function Reservations() {
       data.date !== '' &&
       data.time !== '' &&
       data.numberOfGuests !== '' &&
-      !phoneError;
+      !phoneError &&
+      !dateError;
 
     setIsFormValid(isValid);
   };
@@ -94,6 +117,13 @@ function Reservations() {
       };
       setFormData(updatedData);
       validatePhone(formattedPhone);
+    } else if (name === 'date') {
+      updatedData = {
+        ...updatedData,
+        [name]: value
+      };
+      setFormData(updatedData);
+      validateDate(value);
     } else {
       updatedData = {
         ...updatedData,
@@ -250,10 +280,15 @@ function Reservations() {
                     id="date"
                     name="date"
                     required
+                    min={today}
                     value={formData.date}
                     onChange={handleChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-colors"
+                    className={`w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-colors ${dateError ? 'border-red-500' : 'border-gray-300'
+                      }`}
                   />
+                  {dateError && (
+                    <p className="mt-1 text-sm text-red-600">{dateError}</p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="time" className="block text-sm font-medium text-gray-700 mb-2">
