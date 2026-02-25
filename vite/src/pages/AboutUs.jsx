@@ -1,14 +1,53 @@
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+import chefAwardCeremony1 from '../assets/Chef award ceremony 1.webp';
+import chefAwardCeremony2 from '../assets/Chef award ceremony 2.webp';
+import chef3 from '../assets/Chef 3.webp';
+import chef4 from '../assets/Chef 4.webp';
+import theChef1 from '../assets/The chef 1.webp';
+import theChef2 from '../assets/The chef 2.webp';
+import spaghettiAndBeef from '../assets/Spaghetti and beef.webp';
+import carbonara from '../assets/Carbonara.webp';
+
 function AboutUs() {
+  // Slider settings (same as Home page)
+  const sliderSettings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 5000,
+    fade: true,
+    cssEase: 'linear',
+    pauseOnHover: true,
+    arrows: false,
+  };
+
+  // Historical restaurant images for slider
+  const historicalImages = [
+    { image: chef3, alt: 'Chef 3' },
+    { image: chef4, alt: 'Chef 4' },
+    { image: theChef1, alt: 'The Chef 1' },
+    { image: theChef2, alt: 'The Chef 2' },
+    { image: spaghettiAndBeef, alt: 'Spaghetti and Beef' },
+    { image: carbonara, alt: 'Carbonara' },
+  ];
+
   const founders = [
     {
       name: 'Chef Antonio Rossi',
       role: 'Co-Founder & Executive Chef',
-      description: 'Brings traditional Italian flavors with modern culinary innovation, creating unforgettable dining experiences for every guest.'
+      description: 'Brings traditional Italian flavors with modern culinary innovation, creating unforgettable dining experiences for every guest.',
+      image: chefAwardCeremony2
     },
     {
       name: 'Maria Lopez',
       role: 'Co-Founder & General Manager',
-      description: 'Ensures exceptional service and maintains our commitment to quality, local sourcing, and creating a welcoming atmosphere.'
+      description: 'Ensures exceptional service and maintains our commitment to quality, local sourcing, and creating a welcoming atmosphere.',
+      image: chefAwardCeremony1
     }
   ];
 
@@ -25,11 +64,20 @@ function AboutUs() {
       {/* Our Story */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="aspect-[4/3] bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg shadow-lg order-2 md:order-1">
-            {/* TODO: Replace with restaurant history/vintage image (suggested: 800x600px) */}
-            <div className="w-full h-full flex items-center justify-center text-gray-500">
-              Historical Restaurant Image
-            </div>
+          <div className="aspect-[4/3] rounded-lg shadow-lg overflow-hidden order-2 md:order-1">
+            <Slider {...sliderSettings} className="about-us-slider">
+              {historicalImages.map((item, index) => (
+                <div key={index}>
+                  <div className="aspect-[4/3]">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              ))}
+            </Slider>
           </div>
           <div className="order-1 md:order-2">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-6">
@@ -109,11 +157,18 @@ function AboutUs() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {founders.map((founder, index) => (
             <div key={index} className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden">
-              <div className="aspect-square bg-gradient-to-br from-gray-300 to-gray-400">
-                {/* TODO: Replace with founder photo (suggested: 400x400px) */}
-                <div className="w-full h-full flex items-center justify-center text-gray-500">
-                  Founder Photo
-                </div>
+              <div className="aspect-square bg-gradient-to-br from-gray-300 to-gray-400 overflow-hidden">
+                {founder.image ? (
+                  <img
+                    src={founder.image}
+                    alt={founder.name}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-gray-500">
+                    Founder Photo
+                  </div>
+                )}
               </div>
               <div className="p-6">
                 <h3 className="text-xl font-semibold text-gray-900 mb-1">{founder.name}</h3>

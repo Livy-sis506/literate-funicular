@@ -6,6 +6,8 @@ import heroImage from '../assets/home-cafe-fausse.webp';
 import interiorImage from '../assets/gallery-cafe-interior.webp';
 import ribeyeSteak from '../assets/gallery-ribeye-steak.webp';
 import specialEvent from '../assets/gallery-special-event.webp';
+import restaurantFrontEntrance from '../assets/Restaurant front entrance.webp';
+import award2 from '../assets/Award 2.webp';
 
 function NewsletterSection() {
   const [email, setEmail] = useState('');
@@ -132,6 +134,18 @@ function Home() {
       title: 'Special Events',
       subtitle: 'Memorable Dining Experiences',
       description: 'Perfect for celebrations and intimate gatherings',
+    },
+    {
+      image: restaurantFrontEntrance,
+      title: 'Welcome',
+      subtitle: 'Visit Our Restaurant',
+      description: 'Step into an atmosphere of elegance and warmth',
+    },
+    {
+      image: award2,
+      title: 'Recognition',
+      subtitle: 'Award-Winning Excellence',
+      description: 'Recognized for our commitment to culinary excellence',
     },
   ];
 

@@ -2,21 +2,29 @@ import { useState, useEffect } from 'react';
 import cafeInterior from '../assets/gallery-cafe-interior.webp';
 import ribeyeSteak from '../assets/gallery-ribeye-steak.webp';
 import specialEvent from '../assets/gallery-special-event.webp';
+import award2 from '../assets/Award 2.webp';
+import restaurantFrontEntrance from '../assets/Restaurant front entrance.webp';
+import carbonara from '../assets/Carbonara.webp';
+import spaghettiAndBeef from '../assets/Spaghetti and beef.webp';
+import theChef2 from '../assets/The chef 2.webp';
+import theChef1 from '../assets/The chef 1.webp';
+import avatar1 from '../assets/Avatr 1.webp';
 
 function Gallery() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
 
-  // Gallery items with actual images
+  // Gallery items with actual images (no duplicates)
   const galleryImages = [
     { id: 1, category: 'food', alt: 'Premium Ribeye Steak', src: ribeyeSteak },
     { id: 2, category: 'interior', alt: 'Dining room ambiance', src: cafeInterior },
-    { id: 3, category: 'food', alt: 'Signature Ribeye Dish', src: ribeyeSteak },
-    { id: 4, category: 'interior', alt: 'Restaurant Interior', src: cafeInterior },
-    { id: 5, category: 'event', alt: 'Special Event Dining', src: specialEvent },
-    { id: 6, category: 'food', alt: 'Perfectly Grilled Steak', src: ribeyeSteak },
-    { id: 7, category: 'event', alt: 'Private Event Setup', src: specialEvent },
-    { id: 8, category: 'interior', alt: 'Elegant Dining Space', src: cafeInterior },
+    { id: 3, category: 'event', alt: 'Special Event Dining', src: specialEvent },
+    { id: 4, category: 'award', alt: 'Award Recognition', src: award2 },
+    { id: 5, category: 'interior', alt: 'Restaurant Front Entrance', src: restaurantFrontEntrance },
+    { id: 6, category: 'food', alt: 'Carbonara', src: carbonara },
+    { id: 7, category: 'food', alt: 'Spaghetti and Beef', src: spaghettiAndBeef },
+    { id: 8, category: 'chef', alt: 'The Chef 2', src: theChef2 },
+    { id: 9, category: 'chef', alt: 'The Chef 1', src: theChef1 },
   ];
 
   const testimonials = [
@@ -24,13 +32,15 @@ function Gallery() {
       name: 'Gourmet Review',
       rating: 5,
       text: 'Exceptional ambiance and unforgettable flavors.',
-      source: 'Professional Review'
+      source: 'Professional Review',
+      image: avatar1
     },
     {
       name: 'The Daily Bite',
       rating: 5,
       text: 'A must-visit restaurant for food enthusiasts.',
-      source: 'Professional Review'
+      source: 'Professional Review',
+      image: avatar1
     }
   ];
 
@@ -176,6 +186,19 @@ function Gallery() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {testimonials.map((testimonial, index) => (
             <div key={index} className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 p-8">
+              {/* Avatar Image */}
+              {testimonial.image && (
+                <div className="flex justify-center mb-4">
+                  <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-gray-200">
+                    <img
+                      src={testimonial.image}
+                      alt={testimonial.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              )}
+
               {/* Star Rating */}
               <div className="flex mb-4">
                 {[...Array(testimonial.rating)].map((_, i) => (

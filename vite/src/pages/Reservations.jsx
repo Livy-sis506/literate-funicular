@@ -1,4 +1,9 @@
 import { useState } from 'react';
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+import table1Image from '../assets/Table 1.webp';
+import table2Image from '../assets/Table 2.webp';
 
 function Reservations() {
   const [formData, setFormData] = useState({
@@ -21,6 +26,27 @@ function Reservations() {
 
   // Get today's date in YYYY-MM-DD format for min date validation
   const today = new Date().toISOString().split('T')[0];
+
+  // Slider settings (same as Home page)
+  const sliderSettings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 5000,
+    fade: true,
+    cssEase: 'linear',
+    pauseOnHover: true,
+    arrows: false,
+  };
+
+  // Table images for slider
+  const tableImages = [
+    { image: table1Image, alt: 'Restaurant Table 1' },
+    { image: table2Image, alt: 'Restaurant Table 2' },
+  ];
 
   const validatePhone = (phone) => {
     if (phone === '') {
@@ -356,12 +382,21 @@ function Reservations() {
 
           {/* Info Section */}
           <div className="space-y-8">
-            {/* Image */}
-            <div className="aspect-[4/3] bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg shadow-sm">
-              {/* TODO: Replace with restaurant dining area image (suggested: 600x450px) */}
-              <div className="w-full h-full flex items-center justify-center text-gray-500">
-                Dining Area Image
-              </div>
+            {/* Table Images Slider */}
+            <div className="aspect-[4/3] rounded-lg shadow-sm overflow-hidden">
+              <Slider {...sliderSettings} className="reservations-slider">
+                {tableImages.map((item, index) => (
+                  <div key={index}>
+                    <div className="aspect-[4/3]">
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </Slider>
             </div>
 
             {/* Important Information */}

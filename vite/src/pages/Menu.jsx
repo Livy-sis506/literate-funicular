@@ -1,4 +1,15 @@
 import ribeyeSteak from '../assets/gallery-ribeye-steak.webp';
+import bruschettaImg from '../assets/Bruschetta.webp';
+import caesarSaladImg from '../assets/Caesar Salad.webp';
+import grilledSalmonImg from '../assets/Grilled Salmon.webp';
+import ribeyeSteakImg from '../assets/Ribeye Steak.webp';
+import vegetableRisottoImg from '../assets/Vegetable Risotto.webp';
+import tiramisuImg from '../assets/Tiramisu.webp';
+import cheesecakeImg from '../assets/Cheesecake.webp';
+import redWineImg from '../assets/Red Wine (Glass).webp';
+import whiteWineImg from '../assets/White Wine (Glass).webp';
+import craftBeerImg from '../assets/Craft Beer.webp';
+import espressoImg from '../assets/Espresso.webp';
 
 function Menu() {
   // Menu categories as specified in SRS
@@ -6,32 +17,32 @@ function Menu() {
     {
       name: 'Starters',
       items: [
-        { name: 'Bruschetta', description: 'Grilled bread with tomatoes, garlic, and basil', price: '8.50' },
-        { name: 'Caesar Salad', description: 'Crisp romaine lettuce with classic Caesar dressing', price: '9.00' },
+        { name: 'Bruschetta', description: 'Grilled bread with tomatoes, garlic, and basil', price: '8.50', image: bruschettaImg },
+        { name: 'Caesar Salad', description: 'Crisp romaine lettuce with classic Caesar dressing', price: '9.00', image: caesarSaladImg },
       ]
     },
     {
       name: 'Main Courses',
       items: [
-        { name: 'Grilled Salmon', description: 'Fresh Atlantic salmon with seasonal vegetables', price: '22.00' },
-        { name: 'Ribeye Steak', description: 'Premium aged ribeye, grilled to perfection', price: '28.00' },
-        { name: 'Vegetable Risotto', description: 'Creamy arborio rice with seasonal vegetables', price: '18.00' },
+        { name: 'Grilled Salmon', description: 'Fresh Atlantic salmon with seasonal vegetables', price: '22.00', image: grilledSalmonImg },
+        { name: 'Ribeye Steak', description: 'Premium aged ribeye, grilled to perfection', price: '28.00', image: ribeyeSteakImg },
+        { name: 'Vegetable Risotto', description: 'Creamy arborio rice with seasonal vegetables', price: '18.00', image: vegetableRisottoImg },
       ]
     },
     {
       name: 'Desserts',
       items: [
-        { name: 'Tiramisu', description: 'Classic Italian dessert with espresso and mascarpone', price: '7.50' },
-        { name: 'Cheesecake', description: 'Rich and creamy New York style cheesecake', price: '7.00' },
+        { name: 'Tiramisu', description: 'Classic Italian dessert with espresso and mascarpone', price: '7.50', image: tiramisuImg },
+        { name: 'Cheesecake', description: 'Rich and creamy New York style cheesecake', price: '7.00', image: cheesecakeImg },
       ]
     },
     {
       name: 'Beverages',
       items: [
-        { name: 'Red Wine (Glass)', description: 'Selection of fine red wines', price: '10.00' },
-        { name: 'White Wine (Glass)', description: 'Selection of fine white wines', price: '9.00' },
-        { name: 'Craft Beer', description: 'Rotating selection of craft beers', price: '6.00' },
-        { name: 'Espresso', description: 'Double shot of Italian espresso', price: '3.00' },
+        { name: 'Red Wine (Glass)', description: 'Selection of fine red wines', price: '10.00', image: redWineImg },
+        { name: 'White Wine (Glass)', description: 'Selection of fine white wines', price: '9.00', image: whiteWineImg },
+        { name: 'Craft Beer', description: 'Rotating selection of craft beers', price: '6.00', image: craftBeerImg },
+        { name: 'Espresso', description: 'Double shot of Italian espresso', price: '3.00', image: espressoImg },
       ]
     }
   ];
@@ -66,13 +77,14 @@ function Menu() {
                     key={itemIndex}
                     className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 p-6"
                   >
-                    {/* Optional: Image placeholder for menu item */}
-                    {categoryIndex < 2 && (
-                      <div className="aspect-[4/3] bg-gradient-to-br from-gray-200 to-gray-300 rounded-lg mb-4">
-                        {/* TODO: Add menu item image (suggested: 400x300px) */}
-                        <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">
-                          Dish Image
-                        </div>
+                    {/* Menu item image */}
+                    {item.image && (
+                      <div className="aspect-[4/3] rounded-lg mb-4 overflow-hidden">
+                        <img 
+                          src={item.image} 
+                          alt={item.name} 
+                          className="w-full h-full object-cover"
+                        />
                       </div>
                     )}
                     
