@@ -11,7 +11,7 @@ dependencies = [
     "flask-wtf>=1.2.0",
     "honcho>=2.0.0",
     "phonenumbers>=8.13.0",
-    "psycopg2-binary>=2.9.10",
+    "psycopg2-binary>=2.9.12",
     "python-dotenv>=1.0.0",
     "sqlmodel>=0.0.24",
 ]
